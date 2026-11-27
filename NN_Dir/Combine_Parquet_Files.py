@@ -75,6 +75,7 @@ Process_Array = ["TTToSemiLeptonic",
 #Command line arguements
 parse = argparse.ArgumentParser()
 parse.add_argument("-d", "--InputDir", help = "Directory Containing Parquet Files")
+args = parse.parse_args()
 
 if __name__ == "__main__":
 	#Produce dictionary of files
@@ -93,6 +94,7 @@ if __name__ == "__main__":
 		with pq.ParquetWriter(parquet_dir + process + ".parquet", schema = schema) as writer:
 			for file in parquet_dict[process]:
 				writer.write_table(pq.read_table(file,schema = schema))
+				os.remove(file)
 	
 		
      

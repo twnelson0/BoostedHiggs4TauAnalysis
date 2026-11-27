@@ -50,7 +50,7 @@ TT_Had_BR = 0.4544
 lumi_table_data = {"MC Sample":[], "Luminosity":[], "Cross Section (pb)":[], "Number of Events":[], "Calculated Weight":[]}
 
 #Dictionary of cross sections 
-xSection_Dictionary = {"Signal": 0.0000001, #Chosen to make plots readable
+xSection_Dictionary = {"Signal": 1e-3, #Chosen to make plots readable
 						"TTTo2L2Nu": 87.5595, "TTToSemiLeptonic": 365.2482, "TTToHadronic": 381.0923,
 						
 						#DiBoson Background
@@ -492,19 +492,31 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 			h_DBTVar_PreTrigger = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).Double()
 			h_DBTVar_Trigger = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).Double()
 			h_MVAVar_Trigger = hist.Hist.new.Regular(100,-1,1, label=r"boostedTau_rawMVAoldDM2017v2", overflow = False).Double()
-			h_DBTVar_LeadTau = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).Double()
+			#h_DBTVar_LeadTau = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).Double()
 			h_MVAVar_LeadTau = hist.Hist.new.Regular(100,-1,1, label=r"boostedTau_rawMVAoldDM2017v2", overflow = False).Double()
-			h_DBTVar_SubleadTau = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).Double()
+			#h_DBTVar_SubleadTau = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).Double()
 			h_MVAVar_SubleadTau = hist.Hist.new.Regular(100,-1,1, label=r"boostedTau_rawMVAoldDM2017v2", overflow = False).Double()
-			h_DBTVar_ThirdleadTau = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).Double()
+			#h_DBTVar_ThirdleadTau = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).Double()
 			h_MVAVar_ThirdleadTau = hist.Hist.new.Regular(100,-1,1, label=r"boostedTau_rawMVAoldDM2017v2", overflow = False).Double()
-			h_DBTVar_FourthleadTau = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).Double()
+			#h_DBTVar_FourthleadTau = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).Double()
 			h_MVAVar_FourthleadTau = hist.Hist.new.Regular(100,-1,1, label=r"boostedTau_rawMVAoldDM2017v2", overflow = False).Double()
 
 			h_DBTVar_FinalSelec_Full = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
 			h_MVAVar_FinalSelec_Full = hist.Hist.new.Regular(100,-1,1, label=r"boostedTau_rawMVAoldDM2017v2", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
 			h_DBTVar_FinalSelec = hist.Hist.new.Regular(100,self.tauWP,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
 			h_MVAVar_FinalSelec = hist.Hist.new.Regular(100,self.tauWP,1, label=r"boostedTau_rawMVAoldDM2017v2", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
+			
+			h_DBTVar_LeadTau = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
+			h_DBTVar_SubleadTau = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
+			h_DBTVar_ThirdleadTau = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
+			h_DBTVar_FourthleadTau = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
+		
+			#Plot DBT distributions by isolation value as determined by the DBT raw score 
+			h_DBTVar_LeadIsoTau = hist.Hist.new.Regular(100,0,1, label=r"DBT raw score of most isolated tau", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
+			h_DBTVar_SubleadIsoTau = hist.Hist.new.Regular(100,0,1, label=r"DBT raw score of second most isolated tau", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
+			h_DBTVar_ThirdleadIsoTau = hist.Hist.new.Regular(100,0,1, label=r"DBT raw score of third most isolated tau", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
+			h_DBTVar_FourthleadIsoTau = hist.Hist.new.Regular(100,0,1, label=r"DBT raw score of fourth most isolated tau", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
+
 
 			#di-boosted tau delta Rs
 			h_leading_boostedtau_deltaR = hist.Hist.new.Regular(10,0,5, label = r"Leading boosted $\tau$ pair $\Delta$R",overflow = True).StrCat(region_array, growth=False, name = "region").Weight()
@@ -530,10 +542,14 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 			#Obtain the cross section lumi scale factor	
 			if (self.isData):
 				CrossSec_Weight = 1 
-			elif "Signal" in dataset:
-				CrossSec_Weight = weight_calc(dataset)
+		#	elif "Signal" in dataset:
+		#		CrossSec_Weight = weight_calc(dataset,self.sumWEvents_Dict[dataset])
 			else:
+				print("==============================CrossSecStuff=================================")
+				print("Current Data set: %s"%dataset)
+				print(self.sumWEvents_Dict[dataset])
 				CrossSec_Weight = weight_calc(dataset,self.sumWEvents_Dict[dataset])
+				print("==============================EndCrossSecStuff=================================")
 
 			#Obtain MHT
 			Jet_MHT = Jet[Jet.pt > 30]
@@ -961,7 +977,8 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 				MVA_Iso_Cond = boostedtau.MVA >= self.tauWP #Using Raw Score
 				
 				if (self.useDBT):
-					boostedtau_selec_cond = pT_Cond & eta_Cond & decayMode_Cond & DBT_Iso_Cond
+					#boostedtau_selec_cond = pT_Cond & eta_Cond & decayMode_Cond & DBT_Iso_Cond
+					boostedtau_selec_cond = pT_Cond & eta_Cond & decayMode_Cond
 					#boostedtau_selec_cond = eta_Cond & decayMode_Cond & DBT_Iso_Cond
 				else:
 					boostedtau_selec_cond = pT_Cond & eta_Cond & decayMode_Cond & MVA_Iso_Cond
@@ -1105,15 +1122,27 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 					h_CutFlow.fill("4thLeadingBoostedTau",weight=n_4thLeadBoostedTau)
 
 			#Obtain the DBT distributions
-			h_DBTVar_LeadTau.fill(ak.ravel(boostedtau[:,0].DBT))
-			h_DBTVar_SubleadTau.fill(ak.ravel(boostedtau[:,1].DBT))
-			h_DBTVar_ThirdleadTau.fill(ak.ravel(boostedtau[:,2].DBT))
-			h_DBTVar_FourthleadTau.fill(ak.ravel(boostedtau[:,3].DBT))
+		#	h_DBTVar_LeadTau.fill(ak.ravel(boostedtau[:,0].DBT))
+		#	h_DBTVar_SubleadTau.fill(ak.ravel(boostedtau[:,1].DBT))
+		#	h_DBTVar_ThirdleadTau.fill(ak.ravel(boostedtau[:,2].DBT))
+		#	h_DBTVar_FourthleadTau.fill(ak.ravel(boostedtau[:,3].DBT))
 			
 			h_MVAVar_LeadTau.fill(ak.ravel(boostedtau[:,0].MVA))
 			h_MVAVar_SubleadTau.fill(ak.ravel(boostedtau[:,1].MVA))
 			h_MVAVar_ThirdleadTau.fill(ak.ravel(boostedtau[:,2].MVA))
 			h_MVAVar_FourthleadTau.fill(ak.ravel(boostedtau[:,3].MVA))
+
+			#Append DBT scores to the event level object
+			event_level["LeadDBT"] = boostedtau[:,0].DBT
+			event_level["SubLeadDBT"] = boostedtau[:,1].DBT
+			event_level["ThirdLeadDBT"] = boostedtau[:,2].DBT
+			event_level["FourthLeadDBT"] = boostedtau[:,3].DBT
+
+			#Order boosted tau by DBT and add iso ordered taus
+			event_level["LeadDBT_ByIso"] = boostedtau[ak.argsort(boostedtau.DBT, ascending=False)][:,0].DBT
+			event_level["SubLeadDBT_ByIso"] = boostedtau[ak.argsort(boostedtau.DBT, ascending=False)][:,1].DBT
+			event_level["ThirdLeadDBT_ByIso"] = boostedtau[ak.argsort(boostedtau.DBT, ascending=False)][:,2].DBT
+			event_level["FourthLeadDBT_ByIso"] = boostedtau[ak.argsort(boostedtau.DBT, ascending=False)][:,3].DBT
 			
 			#############
 			#Find 2 valid tau pairings
@@ -1585,7 +1614,7 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 
 				file_name = dataset + "_" + events.metadata['fileuuid'] + "_BoostedTau.parquet"
 				#if ():
-				#ak.to_parquet(var_nn,file_path  + "/" + file_name)
+				ak.to_parquet(var_nn,file_path  + "/" + file_name)
 
 			
 			#############
@@ -1690,6 +1719,17 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 					h_MVAVar_FinalSelec_Full.fill(ak.ravel(boostedtau[ak.ravel(region_cond)].MVA),weight=ak.ravel(ak.broadcast_arrays(ak.ravel(event_level[ak.ravel(region_cond)].event_weight*CrossSec_Weight),ak.ones_like(boostedtau[ak.ravel(region_cond)].MVA))[0]), region = region)
 					h_DBTVar_FinalSelec.fill(ak.ravel(boostedtau[ak.ravel(region_cond)].DBT),weight=ak.ravel(ak.broadcast_arrays(ak.ravel(event_level[ak.ravel(region_cond)].event_weight*CrossSec_Weight),ak.ones_like(boostedtau[ak.ravel(region_cond)].DBT))[0]), region = region)
 					h_MVAVar_FinalSelec.fill(ak.ravel(boostedtau[ak.ravel(region_cond)].MVA),weight=ak.ravel(ak.broadcast_arrays(ak.ravel(event_level[ak.ravel(region_cond)].event_weight*CrossSec_Weight),ak.ones_like(boostedtau[ak.ravel(region_cond)].MVA))[0]), region = region)
+
+					h_DBTVar_LeadTau.fill(ak.ravel(event_level[ak.ravel(region_cond)].LeadDBT),weight=ak.ravel(event_level[ak.ravel(region_cond)].event_weight*CrossSec_Weight),region=region)
+					h_DBTVar_SubleadTau.fill(ak.ravel(event_level[ak.ravel(region_cond)].SubLeadDBT),weight=ak.ravel(event_level[ak.ravel(region_cond)].event_weight*CrossSec_Weight),region=region)
+					h_DBTVar_ThirdleadTau.fill(ak.ravel(event_level[ak.ravel(region_cond)].ThirdLeadDBT),weight=ak.ravel(event_level[ak.ravel(region_cond)].event_weight*CrossSec_Weight),region=region)
+					h_DBTVar_FourthleadTau.fill(ak.ravel(event_level[ak.ravel(region_cond)].FourthLeadDBT),weight=ak.ravel(event_level[ak.ravel(region_cond)].event_weight*CrossSec_Weight),region=region)
+					
+					#DBT ordered histograms
+					h_DBTVar_LeadIsoTau.fill(ak.ravel(event_level[ak.ravel(region_cond)].LeadDBT_ByIso),weight=ak.ravel(event_level[ak.ravel(region_cond)].event_weight*CrossSec_Weight),region=region)
+					h_DBTVar_SubleadIsoTau.fill(ak.ravel(event_level[ak.ravel(region_cond)].SubLeadDBT_ByIso),weight=ak.ravel(event_level[ak.ravel(region_cond)].event_weight*CrossSec_Weight),region=region)
+					h_DBTVar_ThirdleadIsoTau.fill(ak.ravel(event_level[ak.ravel(region_cond)].ThirdLeadDBT_ByIso),weight=ak.ravel(event_level[ak.ravel(region_cond)].event_weight*CrossSec_Weight),region=region)
+					h_DBTVar_FourthleadIsoTau.fill(ak.ravel(event_level[ak.ravel(region_cond)].FourthLeadDBT_ByIso),weight=ak.ravel(event_level[ak.ravel(region_cond)].event_weight*CrossSec_Weight),region=region)
                     
 					
 					if (ak.num(event_level.HT, axis=0) > 0):
@@ -1748,6 +1788,12 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 					"MVA_ThirdleadTau": h_MVAVar_ThirdleadTau,
 					"DBT_FourthleadTau": h_DBTVar_FourthleadTau,
 					"MVA_FourthleadTau": h_MVAVar_FourthleadTau,
+					
+					#Histograms of DBT scores ordered by isolation 
+					"DBT_LeadIsoTau": h_DBTVar_LeadIsoTau,
+					"DBT_SubleadIsoTau": h_DBTVar_SubleadIsoTau,
+					"DBT_ThirdleadIsoTau": h_DBTVar_ThirdleadIsoTau,
+					"DBT_FourthleadIsoTau": h_DBTVar_FourthleadIsoTau,
 
                     #Isolaiton Variables to be plotted
                     "DBT_FullDist": h_DBTVar_FinalSelec_Full,

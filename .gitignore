@@ -16,7 +16,8 @@ NN_Dir/NN_Env
 *.csv
 *.png
 *.coffea
-*.root 
+*.root
+*.parquet
 #*.json
 
 #Output file ignore exceptions

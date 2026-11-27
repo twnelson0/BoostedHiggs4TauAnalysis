@@ -8,7 +8,7 @@ import hist
 import os
 
 hep.style.use(hep.style.CMS)
-TABLEAU_COLORS = ['blue','orange','green','red','purple','brown','pink','olive','cyan','gray']
+TABLEAU_COLORS = ['blue','orange','green','red','purple','brown','pink','olive','cyan','gray','indigo']
 
 #Produce stacked histogram
 def StackPlot(signal_array,signal_list,background_array,background_list,data_hist,plot_name,axis_label,data_blind = False):
@@ -31,8 +31,10 @@ def StackPlot(signal_array,signal_list,background_array,background_list,data_his
 		hep.histplot(data_hist, blind = (0,3000), ax=ax_main, histtype="errorbar",markersize=20, yerr=True, color = "k") 
 		
 		#Add signal
-		color_list = ['cyan', 'red', 'purple']
-		for i_mass in range(3):
+		#color_list = ['cyan', 'red', 'purple']
+		color_list = TABLEAU_COLORS[len(background_list):]
+		#for i_mass in range(3):
+		for i_mass in range(len(signal_list)):
 			hep.histplot(signal_array[i_mass], ax=ax_main, color = color_list[i_mass], linewidth = 3.2, label = signal_list[i_mass], histtype = "step")
 		#Add backgrounds again (if blinding only)
 		for i in range(len(background_array)):
@@ -65,8 +67,12 @@ def StackPlot(signal_array,signal_list,background_array,background_list,data_his
 		hep.histplot(data_hist, ax=ax_main, histtype="errorbar",markersize=20, yerr=True, color = "k") 
 		
 		#Add signal
-		color_list = ['cyan', 'red', 'purple']
-		for i_mass in range(3):
+		#color_list = ['cyan', 'red', 'purple']
+		color_list = TABLEAU_COLORS[len(background_list):]
+		#for i_mass in range(3):
+        #print(signal_list)
+		print(color_list)
+		for i_mass in range(len(signal_list)):
 			hep.histplot(signal_array[i_mass], ax=ax_main, color = color_list[i_mass], linewidth = 3.2, label = signal_list[i_mass], histtype = "step")
 		
 		#Text, scaling and saving the plot
@@ -82,10 +88,10 @@ def StackPlot(signal_array,signal_list,background_array,background_list,data_his
 if __name__ == "__main__":
 	#mass = "2000"
 	#mass_array = ["1000","2000","3000"]
-	#mass_array = ["1","2","3"]
-	mass_array = ["1","1p5","2","2p5","3"]
-	#region_array = ["All","ZCR","TCR","FakeCR","LowPurity","HighPurity"] 
-	region_array = ["LowPurity"] 
+	mass_array = ["1","2","3"]
+	#mass_array = ["1","1p5","2","2p5","3"]
+	region_array = ["All","ZCR","TCR","FakeCR","LowPurity","HighPurity"] 
+	#region_array = ["LowPurity"] 
 	
 	#for mass in mass_array:
 	for region_name in region_array:
@@ -93,6 +99,8 @@ if __name__ == "__main__":
 		#Neural Network Varaibles
 		var_array = ["radion_pt","vis_mass","vis_mass2","radion_eta","higgs1_dr","higgs2_dr","dphi_H1","dphi_H2",
 				"dphi_H1_MET","dphi_H2_MET","dr_HH","dphi_HH","dr_H1_Rad","dr_H2_Rad","dphi_rad_MET","H1OS","H2OS","numBJet","predictions","ZMult","RecoRadion_Mass"] #,"weight","predictions"]
+
+		var_array = ["RecoRadion_Mass"]
 		
 		#Variables for plotting
 		dict_plot_names = {"radion_pt": "radion_pT_AllMass_EitherOr_Trigger","vis_mass": "LeadingHiggs_AllMass_EitherOr_Trigger",
@@ -120,20 +128,20 @@ if __name__ == "__main__":
 		data_files = ["Data_HT","Data_Mu"]
 		signal_file = ["Signal"]
 		background_list = [r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$","QCD"]
-		#signal_list = [r"MC Sample $m_\phi$ = 1 TeV",r"MC Sample $m_\phi$ = 2 TeV",r"MC Sample $m_\phi$ = 3 TeV"]
-		signal_list = [r"MC Sample $m_\phi$ = 1 TeV ($4\tau$)",r"MC Sample $m_\phi$ = 2 TeV ($4\tau$)",r"MC Sample $m_\phi$ = 3 TeV ($4\tau$)"]
-		#signal_list = [r"MC Sample $m_\phi$ = 1 TeV ($4\tau$)",r"MC Sample $m_\phi$ = 1.5 TeV ($4\tau$)",r"MC Sample $m_\phi$ = 2 TeV ($4\tau$)",r"MC Sample $m_\phi$ = 2.5 TeV ($4\tau$)",r"MC Sample $m_\phi$ = 3 TeV ($4\tau$)"]
-	#	signal_list = [r"MC Sample $m_\phi$ = 1 TeV ($2V2\tau$)",r"MC Sample $m_\phi$ = 2 TeV ($2V2\tau$)",r"MC Sample $m_\phi$ = 3 TeV ($2V2\tau$)"]
-	#	signal_list = [r"MC Sample $m_\phi$ = 1 TeV ($4V$)",r"MC Sample $m_\phi$ = 2 TeV ($4V$)",r"MC Sample $m_\phi$ = 3 TeV ($4V$)"]
-	#	signal_list = [r"MC Sample $m_\phi$ = 1 TeV (All Final States)",r"MC Sample $m_\phi$ = 2 TeV (All Final States)",r"MC Sample $m_\phi$ = 3 TeV (All Final States)"]
+		#signal_list = [r"MC Sample $m_X$ = 1 TeV",r"MC Sample $m_X$ = 2 TeV",r"MC Sample $m_X$ = 3 TeV"]
+		signal_list = [r"MC Sample $m_X$ = 1 TeV ($4\tau$)",r"MC Sample $m_X$ = 2 TeV ($4\tau$)",r"MC Sample $m_X$ = 3 TeV ($4\tau$)"]
+		#signal_list = [r"MC Sample $m_X$ = 1 TeV ($4\tau$)",r"MC Sample $m_X$ = 1.5 TeV ($4\tau$)",r"MC Sample $m_X$ = 2 TeV ($4\tau$)",r"MC Sample $m_X$ = 2.5 TeV ($4\tau$)",r"MC Sample $m_X$ = 3 TeV ($4\tau$)"]
+	#	signal_list = [r"MC Sample $m_X$ = 1 TeV ($2V2\tau$)",r"MC Sample $m_X$ = 2 TeV ($2V2\tau$)",r"MC Sample $m_X$ = 3 TeV ($2V2\tau$)"]
+	#	signal_list = [r"MC Sample $m_X$ = 1 TeV ($4V$)",r"MC Sample $m_X$ = 2 TeV ($4V$)",r"MC Sample $m_X$ = 3 TeV ($4V$)"]
+	#	signal_list = [r"MC Sample $m_X$ = 1 TeV (All Final States)",r"MC Sample $m_X$ = 2 TeV (All Final States)",r"MC Sample $m_X$ = 3 TeV (All Final States)"]
 
-		signal_dict = {r"MC Sample $m_\phi$ = 1 TeV ($4\tau$)" : ["Signal_4Tau_1TeV"], r"MC Sample $m_\phi$ = 1 TeV ($2V2\tau$)" : ["Signal_2V2Tau_1TeV"],r"MC Sample $m_\phi$ = 1 TeV ($4V$)" : ["Signal_4V_1TeV"],
-						r"MC Sample $m_\phi$ = 2 TeV ($4\tau$)" : ["Signal_4Tau_2TeV"],r"MC Sample $m_\phi$ = 2 TeV ($2V2\tau$)" : ["Signal_2V2Tau_2TeV"],r"MC Sample $m_\phi$ = 2 TeV ($4V$)" : ["Signal_4V_2TeV"],
-						r"MC Sample $m_\phi$ = 3 TeV ($4\tau$)" : ["Signal_4Tau_3TeV"],r"MC Sample $m_\phi$ = 3 TeV ($2V2\tau$)" : ["Signal_2V2Tau_3TeV"],r"MC Sample $m_\phi$ = 3 TeV ($4V$)" : ["Signal_4V_3TeV"],
-						r"MC Sample $m_\phi$ = 1.5 TeV ($4\tau$)" : ["Signal_4Tau_1p5TeV"], r"MC Sample $m_\phi$ = 2.5 TeV ($4\tau$)" : ["Signal_4Tau_2p5TeV"],
-						r"MC Sample $m_\phi$ = 1 TeV (All Final States)" : ["Signal_4Tau_1TeV","Signal_2V2Tau_1TeV","Signal_4V_1TeV"],
-						r"MC Sample $m_\phi$ = 2 TeV (All Final States)" : ["Signal_4Tau_2TeV","Signal_2V2Tau_2TeV","Signal_4V_2TeV"],
-						r"MC Sample $m_\phi$ = 3 TeV (All Final States)" : ["Signal_4Tau_3TeV","Signal_2V2Tau_3TeV","Signal_4V_3TeV"]}
+		signal_dict = {r"MC Sample $m_X$ = 1 TeV ($4\tau$)" : ["Signal_4Tau_1TeV"], r"MC Sample $m_X$ = 1 TeV ($2V2\tau$)" : ["Signal_2V2Tau_1TeV"],r"MC Sample $m_X$ = 1 TeV ($4V$)" : ["Signal_4V_1TeV"],
+						r"MC Sample $m_X$ = 2 TeV ($4\tau$)" : ["Signal_4Tau_2TeV"],r"MC Sample $m_X$ = 2 TeV ($2V2\tau$)" : ["Signal_2V2Tau_2TeV"],r"MC Sample $m_X$ = 2 TeV ($4V$)" : ["Signal_4V_2TeV"],
+						r"MC Sample $m_X$ = 3 TeV ($4\tau$)" : ["Signal_4Tau_3TeV"],r"MC Sample $m_X$ = 3 TeV ($2V2\tau$)" : ["Signal_2V2Tau_3TeV"],r"MC Sample $m_X$ = 3 TeV ($4V$)" : ["Signal_4V_3TeV"],
+						r"MC Sample $m_X$ = 1.5 TeV ($4\tau$)" : ["Signal_4Tau_1p5TeV"], r"MC Sample $m_X$ = 2.5 TeV ($4\tau$)" : ["Signal_4Tau_2p5TeV"],
+						r"MC Sample $m_X$ = 1 TeV (All Final States)" : ["Signal_4Tau_1TeV","Signal_2V2Tau_1TeV","Signal_4V_1TeV"],
+						r"MC Sample $m_X$ = 2 TeV (All Final States)" : ["Signal_4Tau_2TeV","Signal_2V2Tau_2TeV","Signal_4V_2TeV"],
+						r"MC Sample $m_X$ = 3 TeV (All Final States)" : ["Signal_4Tau_3TeV","Signal_2V2Tau_3TeV","Signal_4V_3TeV"]}
 		background_plot_names = {r"$t\bar{t}$" : "_ttbar_", r"Drell-Yan+Jets": "_DYJets_", "Di-Bosons" : "_DiBosons_", "Single Top": "_SingleTop+", "QCD" : "_QCD_", "W+Jets" : "_WJets_", r"$ZZ \rightarrow 4l$" : "_ZZ4l_"}
 		background_dict = {r"$t\bar{t}$" : ["TTToSemiLeptonic","TTTo2L2Nu","TTToHadronic"], 
 					r"Drell-Yan+Jets": ["DYJetsToLL_M-4to50_HT-70to100","DYJetsToLL_M-4to50_HT-100to200","DYJetsToLL_M-4to50_HT-200to400","DYJetsToLL_M-4to50_HT-400to600","DYJetsToLL_M-4to50_HT-600toInf","DYJetsToLL_M-50_HT-70to100","DYJetsToLL_M-50_HT-100to200","DYJetsToLL_M-50_HT-200to400","DYJetsToLL_M-50_HT-400to600","DYJetsToLL_M-50_HT-600to800","DYJetsToLL_M-50_HT-800to1200","DYJetsToLL_M-50_HT-1200to2500","DYJetsToLL_M-50_HT-2500toInf"],
@@ -185,6 +193,12 @@ if __name__ == "__main__":
 		N_fourMass = 15
 		N2 = 8
 
+		#Binning based on region
+		if (region_name == "HighPurity"):
+			binning_4tau = [0,500,750,1000,1500,2000,3000]
+		else:
+			binning_4tau = [0,3000]
+
 
 		#Histogram dictionaries
 		hist_dict_background = {
@@ -208,7 +222,7 @@ if __name__ == "__main__":
 				"numBJet": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(6,0,6, label = r"B Jet Multiplicity").Weight(),
 				"ZMult": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(6,0,6, label = r"Z Boson Multiplicity").Weight(),
 				"predictions": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N1,0,1.0, label = r"Neural Network Model Output").Weight(),
-				"RecoRadion_Mass": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N_fourMass,0,3000, label = r"Reconstructed Radion Mass (GeV)").Weight(),
+				"RecoRadion_Mass": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Var(binning_4tau, label = r"Reconstructed Radion Mass (GeV)").Weight(),
 			}
 
 		hist_dict_signal = {
@@ -232,13 +246,8 @@ if __name__ == "__main__":
 				"numBJet": hist.Hist.new.StrCat(signal_list,name="signal").Reg(6,0,6, label = r"B Jet Multiplicity").Weight(),
 				"ZMult": hist.Hist.new.StrCat(signal_list,name="signal").Reg(6,0,6, label = r"Z Boson Multiplicity").Weight(),
 				"predictions": hist.Hist.new.StrCat(signal_list,name="signal").Reg(N1,0,1.0, label = r"Neural Network Model Output").Weight(),
-				"RecoRadion_Mass": hist.Hist.new.StrCat(signal_list,name="signal").Reg(N_fourMass,0,3000, label = r"Reconstructed Radion Mass (GeV)").Weight(),
+				"RecoRadion_Mass": hist.Hist.new.StrCat(signal_list,name="signal").Var(binning_4tau, label = r"Reconstructed Radion Mass (GeV)").Weight(),
 			}
-
-		if (region_name == "HighPurity" or region_name == "All"): #Blind the data
-			reco_mass = 0.01
-		else:
-			reco_mass = 3000
 
 		hist_dict_data = {
 				"radion_pt": hist.Hist.new.StrCat(["Data"],name="data").Reg(N1,0,500, label=r"Radion $p_T$ (GeV)").Weight(), 
@@ -261,13 +270,12 @@ if __name__ == "__main__":
 				"numBJet": hist.Hist.new.StrCat(["Data"],name="data").Reg(6,0,6, label = r"B Jet Multiplicity").Weight(),
 				"ZMult": hist.Hist.new.StrCat(["Data"],name="data").Reg(6,0,6, label = r"Z Boson Multiplicity").Weight(),
 				"predictions": hist.Hist.new.StrCat(["Data"],name="data").Reg(N1,0,1.0, label = r"Neural Network Model Output").Weight(), 
-				"RecoRadion_Mass": hist.Hist.new.StrCat(["Data"],name="data").Reg(N_fourMass,0, 3000, label = r"Reconstructed Radion Mass (GeV)").Weight(),
+				"RecoRadion_Mass": hist.Hist.new.StrCat(["Data"],name="data").Var(binning_4tau, label = r"Reconstructed Radion Mass (GeV)").Weight(),
 			}
 		
 		if (region_name == "ZCR"):
 			#for mass in mass_array:
 			for signal in signal_list:
-				#signal_input_dict[mass] = signal_input_dict[mass][np.bitwise_and(signal_input_dict[mass].ZMult >= 1,signal_input_dict[mass].numBJet < 1)]
 				signal_input_dict[signal] = signal_input_dict[signal][np.bitwise_and(signal_input_dict[signal].ZMult >= 1,signal_input_dict[signal].numBJet < 1)]
 			for background_type in background_dict:
 				for background in background_dict[background_type]: 
@@ -277,7 +285,6 @@ if __name__ == "__main__":
 		if (region_name == "TCR"):
 			#for mass in mass_array:
 			for signal in signal_list:
-				#signal_input_dict[mass] = signal_input_dict[mass][np.bitwise_and(signal_input_dict[mass].numBJet >= 1, signal_input_dict[mass].ZMult < 1)]
 				signal_input_dict[signal] = signal_input_dict[signal][np.bitwise_and(signal_input_dict[signal].numBJet >= 1, signal_input_dict[signal].ZMult < 1)]
 			for background_type in background_dict:
 				for background in background_dict[background_type]: 
@@ -287,7 +294,6 @@ if __name__ == "__main__":
 		if (region_name == "FakeCR"):
 			#for mass in mass_array:
 			for signal in signal_list:
-				#signal_input_dict[mass] = signal_input_dict[mass][np.bitwise_and(signal_input_dict[mass].ZMult < 1,signal_input_dict[mass].numBJet < 1)]
 				signal_input_dict[signal] = signal_input_dict[signal][np.bitwise_or(signal_input_dict[signal].H1OS != 0,signal_input_dict[signal].H2OS != 0)]
 			for background_type in background_dict:
 				for background in background_dict[background_type]: 
@@ -299,10 +305,6 @@ if __name__ == "__main__":
 		if (region_name == "LowPurity"):
 			#for mass in mass_array:
 			for signal in signal_list:
-				#signal_input_dict[mass] = signal_input_dict[mass][np.bitwise_and(signal_input_dict[mass].ZMult < 1,signal_input_dict[mass].numBJet < 1)]
-				#signal_input_dict[mass] = signal_input_dict[mass][np.bitwise_and(signal_input_dict[mass].H1OS == 0,signal_input_dict[mass].H2OS == 0)]
-				#signal_input_dict[mass] = signal_input_dict[mass][signal_input_dict[mass].predictions < 0.7]
-				
 				signal_input_dict[signal] = signal_input_dict[signal][np.bitwise_and(signal_input_dict[signal].ZMult < 1,signal_input_dict[signal].numBJet < 1)]
 				signal_input_dict[signal] = signal_input_dict[signal][np.bitwise_and(signal_input_dict[signal].H1OS == 0,signal_input_dict[signal].H2OS == 0)]
 				signal_input_dict[signal] = signal_input_dict[signal][signal_input_dict[signal].predictions < 0.7]
@@ -318,10 +320,6 @@ if __name__ == "__main__":
 		if (region_name == "HighPurity"):
 			#for mass in mass_array:
 			for signal in signal_list:
-				#signal_input_dict[mass] = signal_input_dict[mass][np.bitwise_and(signal_input_dict[mass].ZMult < 1,signal_input_dict[mass].numBJet < 1)]
-				#signal_input_dict[mass] = signal_input_dict[mass][np.bitwise_and(signal_input_dict[mass].H1OS == 0,signal_input_dict[mass].H2OS == 0)]
-				#signal_input_dict[mass] = signal_input_dict[mass][signal_input_dict[mass].predictions >= 0.7]
-				
 				signal_input_dict[signal] = signal_input_dict[signal][np.bitwise_and(signal_input_dict[signal].ZMult < 1,signal_input_dict[signal].numBJet < 1)]
 				signal_input_dict[signal] = signal_input_dict[signal][np.bitwise_and(signal_input_dict[signal].H1OS == 0,signal_input_dict[signal].H2OS == 0)]
 				signal_input_dict[signal] = signal_input_dict[signal][signal_input_dict[signal].predictions >= 0.7]
@@ -340,22 +338,13 @@ if __name__ == "__main__":
 			#Fill background histograms
 			for background_type in background_list:
 				for background in background_dict[background_type]:
-					hist_dict_background[hist_name].fill(background_type,background_input_dict[background][hist_name].to_numpy(),weight=background_input_dict[background]["weight"].to_numpy())
-					#print("Hist name: " + hist_name)
-					#print("Weight for " + background +":")
-					#print(background_input_dict[background]["weight"].to_numpy())
-					#if (background == "ZZ4l" and hist_name == "radion_pt"):
-					#	print("Z4l radion pT being read in:")
-					#	print(background_input_dict[background][hist_name])
+					non_neg_weights = ak.where(background_input_dict[background]["weight"] < 0, 1e-3, background_input_dict[background]["weight"]) 
+					#hist_dict_background[hist_name].fill(background_type,background_input_dict[background][hist_name].to_numpy(),weight=background_input_dict[background]["weight"].to_numpy())
+					hist_dict_background[hist_name].fill(background_type,background_input_dict[background][hist_name].to_numpy(),weight=non_neg_weights.to_numpy())
 			
-			#Fill in signal
-			#for mass in mass_array:
-			#	if (len(mass) == 1):
-			#    	hist_dict_signal[hist_name].fill(r"$m_\phi$ = %s TeV"%mass[0],signal_input_dict[mass][hist_name].to_numpy(),weight=signal_input_dict[mass]["weight"].to_numpy())
-			#	else:
-			#    	hist_dict_signal[hist_name].fill(r"$m_\phi$ = %s.5 TeV"%mass[0],signal_input_dict[mass][hist_name].to_numpy(),weight=signal_input_dict[mass]["weight"].to_numpy())
 			for signal in signal_list:
-				hist_dict_signal[hist_name].fill(signal, signal_input_dict[signal][hist_name].to_numpy(),weight=signal_input_dict[signal]["weight"].to_numpy())
+				non_neg_weights = ak.where(signal_input_dict[signal]["weight"] < 0, 1e-3, signal_input_dict[signal]["weight"])*2*(0.06)*(0.06)
+				hist_dict_signal[hist_name].fill(signal, signal_input_dict[signal][hist_name].to_numpy(),weight=non_neg_weights.to_numpy())
 
 			#Fill in the data
 			for data_file in data_files:
@@ -370,10 +359,6 @@ if __name__ == "__main__":
 			signal_array = []
 			for signal in signal_list:
 				signal_array.append(hist_dict_signal[hist_name][{"signal": signal}])
-			
-		#	signal_array.append(hist_dict_signal[hist_name][{"signal": r"$m_\phi$ = 1 TeV"}])
-		#	signal_array.append(hist_dict_signal[hist_name][{"signal": r"$m_\phi$ = 2 TeV"}])
-		#	signal_array.append(hist_dict_signal[hist_name][{"signal": r"$m_\phi$ = 3 TeV"}])
 			
 			data_hist = hist_dict_data[hist_name][{"data": "Data"}]
 			for background in background_list:

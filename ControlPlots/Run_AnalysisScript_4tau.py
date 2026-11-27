@@ -416,11 +416,31 @@ if __name__ == "__main__":
 			"Signal_4V_1TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4V_1TeV_DBT],
 		}
 	
+	ZZ_TTBar_Integer_Dict = {
+			"Signal_4Tau_2TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_2TeV_DBT],
+			"Signal_4Tau_3TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_3TeV_DBT],
+			"Signal_4Tau_1TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_1TeV_DBT],
+			"TTToSemiLeptonic": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in TTToSemiLeptonic_2018_DBT],
+			"TTTo2L2Nu": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in TTTo2L2Nu_2018_DBT],
+			"TTToHadronic": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in TTToHadronic_2018_DBT],
+			"ZZ4l": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in ZZ4L_2018_DBT]
+		}
+
 	Oops_All_Signal = {
 			#"Signal_2TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_2TeV_DBT[:5]],
 			#"Signal_3TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_3TeV_DBT[:5]],
 			#"Signal_1TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_1TeV_DBT[:5]]
-			"ZZ4l": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in ZZ4L_2018_DBT][:7],
+			"Signal_4Tau_2TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_2TeV_DBT[:5]],
+			"Signal_4Tau_2p5TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_2p5TeV_DBT[:5]],
+			"Signal_4Tau_3TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_3TeV_DBT[:5]],
+			"Signal_4Tau_1TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_1TeV_DBT[:5]],
+			"Signal_4Tau_1p5TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_1p5TeV_DBT[:5]],
+			"Signal_2V2Tau_2TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_2V2Tau_2TeV_DBT[:5]],
+			"Signal_2V2Tau_3TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_2V2Tau_3TeV_DBT[:5]],
+			"Signal_2V2Tau_1TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_2V2Tau_1TeV_DBT[:5]],
+			"Signal_4V_2TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4V_2TeV_DBT[:5]],
+			"Signal_4V_3TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4V_3TeV_DBT[:5]],
+			"Signal_4V_1TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4V_1TeV_DBT[:5]],
 		}
 
 	file_dict_full_MVA = {
@@ -497,7 +517,8 @@ if __name__ == "__main__":
 
 	#Pull in the weight and event count prior to skimming information
 	#with open("genWeightSum_JSON.json") as json_file:
-	with open("genWeightSum_2018_WithQCD_JSON.json") as json_file:
+	#with open("genWeightSum_2018_WithQCD_JSON.json") as json_file:
+	with open("genWeightSum_2018_UpdatedAllSignal_JSON.json") as json_file:
 		sumWEvents_Dict = json.load(json_file)
 
 #	with open("numEvents_JSON.json") as json_file:
@@ -531,6 +552,8 @@ if __name__ == "__main__":
 			if (wp != 0.0):
 				fourtau_out = runner(file_dict_full_DBT, treename="Events", processor_instance=AnalysisProcessor.Analysis4TauProcessor(sumWEvents_Dict = sumWEvents_Dict, nBoostedTaus = n_taus, Trigger_Code = trigger_bit, Tau_WP = wp, use_DBT = True, parquet_loc = dir_name)) #Modified for NanoAOD (changd treename)
 				#fourtau_out = runner(Oops_All_Signal, treename="Events", processor_instance=AnalysisProcessor.Analysis4TauProcessor(sumWEvents_Dict = sumWEvents_Dict, nBoostedTaus = n_taus, Trigger_Code = trigger_bit, Tau_WP = wp, use_DBT = True, parquet_loc = dir_name)) #Modified for NanoAOD (changd treename)
+				#fourtau_out = runner(ZZ_TTBar_Integer_Dict, treename="Events", processor_instance=AnalysisProcessor.Analysis4TauProcessor(sumWEvents_Dict = sumWEvents_Dict, nBoostedTaus = n_taus, Trigger_Code = trigger_bit, Tau_WP = wp, use_DBT = True, parquet_loc = dir_name)) #Modified for NanoAOD (changd treename)
+				#fourtau_out = runner(Oops_All_Signal, treename="Events", processor_instance=AnalysisProcessor.Analysis4TauProcessor(sumWEvents_Dict = sumWEvents_Dict, nBoostedTaus = n_taus, Trigger_Code = trigger_bit, Tau_WP = wp, use_DBT = True, parquet_loc = dir_name)) #Modified for NanoAOD (changd treename)
 			end_time = time.time()
 			time_running = end_time-start_time
 			print("It takes about %.1f s to run the coffea processor with %d boosted tau selections"%(time_running,n_taus))
@@ -540,8 +563,9 @@ if __name__ == "__main__":
 			if (wp == 0.0):
 				outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_4TauSamples_MVAWP_p" + str(wp)[2:] + "_FullDataMC_AllSignal_LoosePt_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026_Dup.coffea")
 				#outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_4TauSamples_MVAWP_p" + str(wp)[2:] + "_Signal_WithChargeHist_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026.coffea")
-			if (wp == 0.932):
-				outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_AllFinalState_DBTWP_p" + str(wp)[2:] + "_FullDataMC_AllSignal_Withp5_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026_WithLeptonCounts_OptimizeHist.coffea")
+			if (wp != 0.0):
+				outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_AllFinalState_DBTWP_p" + str(wp)[2:] + "_FullDataMC_AllSignal_Withp5_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026_FixedSigCrossSecWeight_Redo.coffea")
+				#outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_AllFinalState_DBTWP_p" + str(wp)[2:] + "_ZZTTBar_IntegerSignalOnly_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026_WithDBTOrderedScores.coffea")
 				#outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_4TauSamples_DBTWP_p" + str(wp)[2:] + "_OopsAllSignal_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026.coffea")
 				#outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_4TauSamples_DBTWP_p" + str(wp)[2:] + "_Signal_WithChargeHist_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026.coffea")
 			

@@ -27,6 +27,7 @@ class CountingProcessor(processor.ProcessorABC):
 	def __init__(self):
 		self.isData = False
 		#pass
+	
 	def process(self,events):
 		try:
 			dataset = events.metadata['dataset']
@@ -49,7 +50,7 @@ class CountingProcessor(processor.ProcessorABC):
 		except Exception as err:
 			print(f"Here is a (hopefully) more useful error message: {err}")
 
+	
 	def postprocess(self, accumulator):
 		return accumulator
-		#pass
 
