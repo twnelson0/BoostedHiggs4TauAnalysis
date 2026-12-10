@@ -85,8 +85,8 @@ def StackPlot(signal_array,signal_list,background_array,background_list,data_his
 
 if __name__ == "__main__":
 	
-	#mass_array = ["1","1.5","2","2.5","3"]
-	mass_array = ["1","2","3"]
+	mass_array = ["1","1.5","2","2.5","3"]
+	#mass_array = ["1","2","3"]
 	#mass_array = ["2"]
 	#mass = "2000"
 	
@@ -147,9 +147,11 @@ if __name__ == "__main__":
 				#RecoRadion_Hist = hist.Hist.new.Regular(30,0,3000).Double()
 				if (curnt_dir == "highPurity_0jet"):
 					#RecoRadion_Hist = hist.Hist.new.Variable([0,250,500,750,1000,1500,2000,3000]).Double()
-					RecoRadion_Hist = hist.Hist.new.Variable([0,500,750,1000,1500,2000,3000]).Double()
+					RecoRadion_Hist = hist.Hist.new.Variable([0,500,750,1000,1500,2000,3000]).Weight()
+					#RecoRadion_Hist.GetDefaultSumw2()
 				else:
-					RecoRadion_Hist = hist.Hist.new.Variable([0,3000]).Double()
+					RecoRadion_Hist = hist.Hist.new.Variable([0,3000]).Weight()
+					#RecoRadion_Hist.GetDefaultSumw2()
 				for file in file_dict[file_type]: #Loop over all files
 					#print(file)
 					if (os.path.isfile(file + "with_predictions.parquet")):
@@ -219,10 +221,11 @@ if __name__ == "__main__":
 
 					#Append data to histogram
 					if (file_type == "data_obs"):
-						RecoRadion_Hist.fill(reco_rad_mass)
+						RecoRadion_Hist.fill(reco_rad_mass,weight=ak.ones_like(reco_rad_mass))
 					else:
 						weight_non_neg = ak.where(weight_input < 0, 1e-3, weight_input)
 						if ("Radion" in file_type): #This is a temporary stop gap measure to handle the fact that this isn't applied in the processor
+							#RecoRadion_Hist.fill(reco_rad_mass,weight=weight_non_neg*2*(0.06)*(0.06))
 							RecoRadion_Hist.fill(reco_rad_mass,weight=weight_non_neg*2*(0.06)*(0.06))
 						else:
 							RecoRadion_Hist.fill(reco_rad_mass,weight=weight_non_neg)

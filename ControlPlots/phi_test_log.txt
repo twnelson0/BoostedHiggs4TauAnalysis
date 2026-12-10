@@ -1,0 +1,1205 @@
+Run Iteratively
+About to run processor
+Preprocessing 100% ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 [ 0:00:27 < 0:00:00 | 1.8 file/s ]
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2TeV
+41476.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 109
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+8c78ced6-c8b7-11f1-ae2b-c2b45c90beef
+0
+109
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2TeV
+41476.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 79
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+98a91396-c8b7-11f1-b01c-c6b45c90beef
+0
+79
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2TeV
+41476.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 95
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+87920964-c8b7-11f1-86b3-0103fea9beef
+0
+95
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2TeV
+41476.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 93
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+846c8890-c8b7-11f1-ae3e-0103fea9beef
+0
+93
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2TeV
+41476.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 96
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+846c8b7e-c8b7-11f1-86bc-0103fea9beef
+0
+96
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2TeV
+41476.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 102
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+8480a9a6-c8b7-11f1-8549-0103fea9beef
+0
+102
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2TeV
+41476.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 97
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+84fa6138-c8b7-11f1-a855-0103fea9beef
+0
+97
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2TeV
+41476.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 85
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+89ca91ba-c8b7-11f1-a056-0103fea9beef
+0
+85
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2TeV
+41476.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 116
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+8a17944c-c8b7-11f1-ae83-0103fea9beef
+0
+116
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2TeV
+41476.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 101
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+8a793ce2-c8b7-11f1-8ff2-0103fea9beef
+0
+101
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2p5TeV
+47946.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 90
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+e9f6a36a-ddea-11f1-8cf0-34446980beef
+0
+90
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2p5TeV
+47946.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 100
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+e51fdf96-ddea-11f1-9bb3-cf456980beef
+0
+100
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2p5TeV
+47946.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 113
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+e584db44-ddea-11f1-90e8-37446980beef
+0
+113
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2p5TeV
+47946.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 80
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+dcbc6c34-ddea-11f1-9d75-ed456980beef
+0
+80
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2p5TeV
+47946.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 93
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+e518d30e-ddea-11f1-810e-d0456980beef
+0
+93
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2p5TeV
+47946.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 93
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+e583ea04-ddea-11f1-b4fe-37446980beef
+0
+93
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2p5TeV
+47946.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 88
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+dcb9955e-ddea-11f1-8236-ed456980beef
+0
+88
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2p5TeV
+47946.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 89
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+e512eb7e-ddea-11f1-b778-d0456980beef
+0
+89
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2p5TeV
+47946.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 102
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+ea3a826a-ddea-11f1-b29e-2d446980beef
+0
+102
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_2p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_2p5TeV
+47946.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 95
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+e9f6f8c4-ddea-11f1-ba8d-d2456980beef
+0
+95
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_3TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_3TeV
+48410.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 115
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+395cca60-c333-11f1-978d-c5b55c90beef
+0
+115
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_3TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_3TeV
+48410.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 93
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+43f03822-c333-11f1-9df5-c2b45c90beef
+0
+93
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_3TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_3TeV
+48410.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 92
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+4d7561e2-c333-11f1-91d0-c5b45c90beef
+0
+92
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_3TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_3TeV
+48410.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 92
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+398c4c4a-c333-11f1-a439-c7b45c90beef
+0
+92
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_3TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_3TeV
+48410.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 85
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+398e148a-c333-11f1-8070-c7b45c90beef
+0
+85
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_3TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_3TeV
+48410.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 86
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+4538643e-c333-11f1-9f1c-c5b55c90beef
+0
+86
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_3TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_3TeV
+48410.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 95
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+47e0ebb6-c333-11f1-9f57-c7b45c90beef
+0
+95
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_3TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_3TeV
+48410.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 89
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+485e0a6a-c333-11f1-9c7c-c7b45c90beef
+0
+89
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_3TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_3TeV
+48410.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 99
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+4d75b1ec-c333-11f1-ac0c-c5b45c90beef
+0
+99
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_3TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_3TeV
+48410.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 92
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+4e68792c-c333-11f1-a23c-0103fea9beef
+0
+92
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1TeV
+52494.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 52
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+fdfd03f2-c424-11f1-ba91-bd456980beef
+0
+52
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1TeV
+52494.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 50
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+ff345540-c424-11f1-8194-f0456980beef
+0
+50
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1TeV
+52494.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 43
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+ff292846-c424-11f1-ae40-8a456980beef
+0
+43
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1TeV
+52494.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 46
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+02cd1c50-c425-11f1-94ae-90456980beef
+0
+46
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1TeV
+52494.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 58
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+ffa215d0-c424-11f1-8902-e9456980beef
+0
+58
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1TeV
+52494.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 49
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+ffce0ea6-c424-11f1-95f4-e2456980beef
+0
+49
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1TeV
+52494.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 47
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+ff3036cc-c424-11f1-9cb7-f0456980beef
+0
+47
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1TeV
+52494.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 52
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+fddb250c-c424-11f1-babb-ae456980beef
+0
+52
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1TeV
+52494.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 54
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+0e3d212a-c425-11f1-96d2-32446980beef
+0
+54
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1TeV
+52494.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 56
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+ff9d487a-c424-11f1-a54c-66456980beef
+0
+56
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1p5TeV
+48484.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 75
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+e9f5d6ec-ddea-11f1-b7bf-d2456980beef
+0
+75
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1p5TeV
+48484.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 85
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+eb50c9f2-ddea-11f1-a612-5e456980beef
+0
+85
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1p5TeV
+48484.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 73
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+e9f91a96-ddea-11f1-b23c-d2456980beef
+0
+73
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1p5TeV
+48484.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 83
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+e9fba914-ddea-11f1-8b3b-d2456980beef
+0
+83
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1p5TeV
+48484.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 81
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+eb50e428-ddea-11f1-893b-5e456980beef
+0
+81
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1p5TeV
+48484.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 95
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+e9fa9542-ddea-11f1-94a4-d2456980beef
+0
+95
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1p5TeV
+48484.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 105
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+e9f3a6b0-ddea-11f1-b747-d2456980beef
+0
+105
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1p5TeV
+48484.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 81
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+e9fb6288-ddea-11f1-8de8-d2456980beef
+0
+81
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1p5TeV
+48484.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 80
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+e9fda50c-ddea-11f1-a162-5a456980beef
+0
+80
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+!!!=====Dataset=====!!!!
+<class 'str'>
+Signal_4Tau_1p5TeV
+==============================CrossSecStuff=================================
+Current Data set: Signal_4Tau_1p5TeV
+48484.0
+==============================EndCrossSecStuff=================================
+About to Apply both sets of triggers to MC
+Event Count before Trigger+Selections: 79
+!!Testing Di-Higgs Delta R after applying selection (in theory)!!
+==================Metadata Crap==================
+e9f1df4c-ddea-11f1-bf80-c2456980beef
+0
+79
+!!==================Region==================!!
+All
+!!==================Region==================!!
+ZCR
+!!==================Region==================!!
+TCR
+!!==================Region==================!!
+FakeCR
+!!==================Region==================!!
+Signal
+Processing 100% ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50/50 [ 0:01:43 < 0:00:00 | 0.5 chunk/s ]
+It takes about 131.6 s to run the coffea processor with 4 boosted tau selections

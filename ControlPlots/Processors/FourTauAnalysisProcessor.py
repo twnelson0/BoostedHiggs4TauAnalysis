@@ -50,7 +50,7 @@ TT_Had_BR = 0.4544
 lumi_table_data = {"MC Sample":[], "Luminosity":[], "Cross Section (pb)":[], "Number of Events":[], "Calculated Weight":[]}
 
 #Dictionary of cross sections 
-xSection_Dictionary = {"Signal": 1e-3, #Chosen to make plots readable
+xSection_Dictionary = {"Signal": 1, #Force signal to be scaled to 1 pb
 						"TTTo2L2Nu": 87.5595, "TTToSemiLeptonic": 365.2482, "TTToHadronic": 381.0923,
 						
 						#DiBoson Background
@@ -409,7 +409,10 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 							"pt": events.GenPart_pt,
 							"id": events.GenPart_pdgId,
 							"status": events.GenPart_status,
-							"mother_id": events.GenPart_genPartIdxMother,
+							"mother_indx": events.GenPart_genPartIdxMother,
+							"mass": events.GenPart_mass,
+							"eta": events.GenPart_eta,
+							"phi": events.GenPart_phi,
 						},
 						with_name="GenParticleArray",
 						behavior=candidate.behavior, 
@@ -486,7 +489,7 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 
 			#Add di-Tau Invariant masses before selection
 			h_leadDiTauMass = hist.Hist.new.Regular(100,0,250, label=r"Leading di-$\tau$ Mass", overflow = True).Double()
-			h_subLeadDiTauMass = hist.Hist.new.Regular(100,0,250, label=r"Leading di-$\tau$ Mass", overflow = True).Double()
+			h_subLeadDiTauMass = hist.Hist.new.Regular(100,0,250, label=r"Subleading di-$\tau$ Mass", overflow = True).Double()
 
 			#Add MVA and DBT Histgorams produced at each tau cut
 			h_DBTVar_PreTrigger = hist.Hist.new.Regular(100,0,1, label=r"boostedTau_rawDeepTau2018v2p7VSjet", overflow = False).Double()
@@ -516,6 +519,11 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 			h_DBTVar_SubleadIsoTau = hist.Hist.new.Regular(100,0,1, label=r"DBT raw score of second most isolated tau", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
 			h_DBTVar_ThirdleadIsoTau = hist.Hist.new.Regular(100,0,1, label=r"DBT raw score of third most isolated tau", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
 			h_DBTVar_FourthleadIsoTau = hist.Hist.new.Regular(100,0,1, label=r"DBT raw score of fourth most isolated tau", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
+
+			#Gen Materials
+			h_Gen_X_Mass = hist.Hist.new.Regular(100,0,4000, label = r"Gen X Mass (GeV)", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
+			h_Gen_DiHiggs_Mass = hist.Hist.new.Regular(100,0,4000, label = r"Gen Di-Higgs Mass (GeV)", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
+			h_Gen_FourTau_Mass = hist.Hist.new.Regular(100,0,4000, label = r"Gen 4$\tau$ Mass (GeV)", overflow = False).StrCat(region_array, growth=False, name = "region").Weight()
 
 
 			#di-boosted tau delta Rs
@@ -977,18 +985,17 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 				MVA_Iso_Cond = boostedtau.MVA >= self.tauWP #Using Raw Score
 				
 				if (self.useDBT):
-					#boostedtau_selec_cond = pT_Cond & eta_Cond & decayMode_Cond & DBT_Iso_Cond
-					boostedtau_selec_cond = pT_Cond & eta_Cond & decayMode_Cond
-					#boostedtau_selec_cond = eta_Cond & decayMode_Cond & DBT_Iso_Cond
+					boostedtau_selec_cond = pT_Cond & eta_Cond & decayMode_Cond & DBT_Iso_Cond
 				else:
 					boostedtau_selec_cond = pT_Cond & eta_Cond & decayMode_Cond & MVA_Iso_Cond
-					#boostedtau_selec_cond =  eta_Cond & decayMode_Cond & MVA_Iso_Cond
 				
 				boostedtau = boostedtau[boostedtau_selec_cond] #Apply selections to all individual taus
 				#boostedtau_with_pt = boostedtau[boostedtau.pt > 30]
+				#boostedtau_with_DBT = boostedtau[boostedtau.DBT >= 0.9]
 			
 				#Require events have at least 1 boosted tau
 				#lead_boostedtau_cond = ak.num(boostedtau_with_pt,axis=1) >= 1
+				#lead_boostedtau_cond = ak.num(boostedtau_with_DBT,axis=1) >= 1
 				lead_boostedtau_cond = ak.num(boostedtau,axis=1) >= 1
 					
 				boostedtau = boostedtau[lead_boostedtau_cond]
@@ -1024,7 +1031,9 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 				if (self.nBoostedTau_Selec > 1):
 					#Require events have at least 2 boosted tau
 					#boostedtau_with_pt = boostedtau[boostedtau.pt > 30]
+					#boostedtau_with_DBT = boostedtau[boostedtau.DBT >= 0.9]
 					#sublead_boostedtau_cond = ak.num(boostedtau_with_pt,axis=1) >= 2
+					#sublead_boostedtau_cond = ak.num(boostedtau_with_DBT,axis=1) >= 2
 					sublead_boostedtau_cond = ak.num(boostedtau,axis=1) >= 2
 						
 					boostedtau = boostedtau[sublead_boostedtau_cond]
@@ -1058,6 +1067,8 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 				#Impose selections on third-leading boosted tau
 				if (self.nBoostedTau_Selec > 2):
 					#Require events have at least 2 boosted tau
+					#boostedtau_with_DBT = boostedtau[boostedtau.DBT >= 0.85]
+					#thirdlead_boostedtau_cond = ak.num(boostedtau_with_DBT,axis=1) >= 3
 					thirdlead_boostedtau_cond = ak.num(boostedtau,axis=1) >= 3
 						
 					boostedtau = boostedtau[thirdlead_boostedtau_cond]
@@ -1091,6 +1102,8 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 				#Impose selections on fourth-leading boosted tau
 				if (self.nBoostedTau_Selec > 3):
 					#Require events have at least 2 boosted tau
+					#boostedtau_with_DBT = boostedtau[boostedtau.DBT >= 0.85]
+					#fourthlead_boostedtau_cond = ak.num(boostedtau_with_DBT,axis=1) >= 4
 					fourthlead_boostedtau_cond = ak.num(boostedtau,axis=1) >= 4
 						
 					boostedtau = boostedtau[fourthlead_boostedtau_cond]
@@ -1400,16 +1413,16 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 				
 				#Get Z_multiplicity	
 				electron_ZMult = Z_Mult_Function(ak.materialize(electron),"ele")
-				print("Number of events present: %d"%ak.num(electron.pt,axis=0))
+			#	print("Number of events present: %d"%ak.num(electron.pt,axis=0))
 				event_level["electron_count"] = ak.num(electron.pt,axis=1)
-				print("Total Electron Z Multiplicity: %d"%np.sum(electron_ZMult))
-				print("Total number of electrons: %d"%np.sum(ak.num(electron.pt,axis=1)))
-				print("Rough Average number of electrons per event: %.3f"%(np.sum(ak.num(electron.pt,axis=1))/ak.num(electron.pt,axis=0)))
+			#	print("Total Electron Z Multiplicity: %d"%np.sum(electron_ZMult))
+			#	print("Total number of electrons: %d"%np.sum(ak.num(electron.pt,axis=1)))
+			#	print("Rough Average number of electrons per event: %.3f"%(np.sum(ak.num(electron.pt,axis=1))/ak.num(electron.pt,axis=0)))
 				muon_ZMult = Z_Mult_Function(ak.materialize(muon),"mu")
 				event_level["muon_count"] = ak.num(muon.pt,axis=1)
-				print("Total Muon Z Multiplicity: %d"%np.sum(muon_ZMult))
-				print("Total number of muons: %d"%np.sum(ak.num(muon.pt,axis=1)))
-				print("Rough Average number of muons per event: %.3f"%(np.sum(ak.num(muon.pt,axis=1))/ak.num(muon.pt,axis=0)))
+			#	print("Total Muon Z Multiplicity: %d"%np.sum(muon_ZMult))
+			#	print("Total number of muons: %d"%np.sum(ak.num(muon.pt,axis=1)))
+			#	print("Rough Average number of muons per event: %.3f"%(np.sum(ak.num(muon.pt,axis=1))/ak.num(muon.pt,axis=0)))
 				event_level["ZMult"] = muon_ZMult + electron_ZMult
 				event_level["ZMult_e"] = electron_ZMult
 				event_level["ZMult_mu"] = muon_ZMult
@@ -1435,31 +1448,6 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 				leadpair_btau_4Vec = ak.zip({"x": boostedtau[:,1].Px, "y": boostedtau[:,1].Py, "z": boostedtau[:,1].Pz,"t": boostedtau[:,1].E},with_name="Momentum4D") 
 				nextlead_btau_4Vec = ak.zip({"x": boostedtau[:,2].Px, "y": boostedtau[:,2].Py, "z": boostedtau[:,2].Pz,"t": boostedtau[:,2].E},with_name="Momentum4D")
 				nextleadpair_btau_4Vec = ak.zip({"x": boostedtau[:,3].Px, "y": boostedtau[:,3].Py, "z": boostedtau[:,3].Pz,"t": boostedtau[:,3].E},with_name="Momentum4D") 
-
-				#Debugging check on the delta R Values
-			#	print("Debugging Leading dR")
-			#	for x in leading_dR_Arr:
-			#		if (x >= 1):
-			#			print("!!!dR >= 1!!!")
-			#		print(x)
-			#	
-			#	print("Alternate Debugging Leading dR")
-			#	for x in lead_btau_4Vec.deltaR(leadpair_btau_4Vec):
-			#		if (x >= 1):
-			#			print("!!!dR >= 1!!!")
-			#		print(x)
-			#	
-			#	print("Debugging Sub-Leading dR")
-			#	for x in nextleading_dR_Arr:
-			#		if (x >= 1):
-			#			print("!!!dR >= 1!!!")
-			#			print(x)
-			#	
-			#	print("Alternate Debugging Sub-Leading dR")
-			#	for x in nextlead_btau_4Vec.deltaR(nextleadpair_btau_4Vec):
-			#		if (x >= 1):
-			#			print("!!!dR >= 1!!!")
-			#			print(x)
 				
 				#Get the leading Higgs 4-momenta
 				PxLeading = boostedtau[:,0].Px + boostedtau[:,1].Px
@@ -1496,6 +1484,20 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 				alt_Higgs_SubLeading = ak.zip({"x": PxSubLeading, "y": PySubLeading, "z": PzSubLeading, "t": ESubLeading},with_name="Momentum4D")
 				Higgs_NextLeading["phi"] = ak.from_iter(np.arctan2(Higgs_NextLeading.Py,Higgs_NextLeading.Px))
 				Higgs_NextLeading["eta"] = ak.from_iter(np.arcsinh(Higgs_NextLeading.Pz/np.sqrt(Higgs_NextLeading.Px**2 + Higgs_NextLeading.Py**2)))
+				
+				
+			#	ditau_lead = ak.ravel(lead_btau_4Vec.deltaphi(leadpair_btau_4Vec))
+			#	ditau_next = ak.ravel(nextlead_btau_4Vec.deltaphi(nextleadpair_btau_4Vec))
+			#	for i in range(ak.num(Higgs_NextLeading.phi,axis=0)):
+			#		#Compare di-tau phi and higgs phi
+			#		if (ditau_lead[i] == Higgs_Leading[i].phi):
+			#			print("Event %d"%i)
+			#			print("!!Leading ditau delta phi and Leading Higgs Phi the same!!")
+			#			print(ditau_lead[i])
+			#		if (ditau_next[i] == Higgs_NextLeading[i].phi):
+			#			print("Event %d"%i)
+			#			print("!!Leading ditau delta phi and Leading Higgs Phi the same!!")
+			#			print(ditau_lead[i])
 
 
 				#Reconstructed Radion
@@ -1515,26 +1517,21 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 				event_level["LeadingPair_Charge"] = boostedtau[:,0].charge + boostedtau[:,1].charge
 				event_level["SubleadingPair_Charge"] = boostedtau[:,2].charge + boostedtau[:,3].charge
 				
-				print("!!Looking at the old higgs object dR again!!")
-				for x in leading_higgs.deltaR(nextleading_higgs):
-					if (x < 2):
-						print("Invalid delta R")
-						print(x)
-				
-				print("!!Calculation of dR using only vector objects and methods (that I didn't write)!!")
-				for x in alt_Higgs_Leading.deltaR(alt_Higgs_SubLeading):
-					if (x < 2):
-						print("Invalid delta R")
-					print(x)
+			#	print("!!Looking at the old higgs object dR again!!")
+			#	for x in leading_higgs.deltaR(nextleading_higgs):
+			#		if (x < 2):
+			#			print("Invalid delta R")
+			#			print(x)
+			#	
+			#	print("!!Calculation of dR using only vector objects and methods (that I didn't write)!!")
+			#	for x in alt_Higgs_Leading.deltaR(alt_Higgs_SubLeading):
+			#		if (x < 2):
+			#			print("Invalid delta R")
+			#		print(x)
 
 				if (len(Higgs_Leading.eta) != 0):
 					#print("Mass Reconstructed")
 					diHiggs_dR_Arr = ak.ravel(deltaR(Higgs_Leading,Higgs_NextLeading))
-					print("=====Second Check=====")
-					for x in diHiggs_dR_Arr:
-						if (x < 2):
-							print("!!!!Invalid Di-Higgs delta R!!!!")
-						print(x)
 					LeadingHiggs_mass_Arr = ak.ravel(single_mass(Higgs_Leading))	
 					SubLeadingHiggs_mass_Arr = ak.ravel(single_mass(Higgs_NextLeading))
 				
@@ -1579,8 +1576,10 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 						"radion_eta": Radion_Reco.eta,
 						"higgs1_dr": leading_dR_Arr,
 						"higgs2_dr": nextleading_dR_Arr,
-						"dphi_H1": phi_leading,
-						"dphi_H2": phi_subleading,
+						#"dphi_H1": phi_leading,
+						"dphi_H1": ak.ravel(lead_btau_4Vec.deltaphi(leadpair_btau_4Vec)),
+						#"dphi_H2": phi_subleading,
+						"dphi_H2": ak.ravel(nextlead_btau_4Vec.deltaphi(nextleadpair_btau_4Vec)),
 						"dphi_H1_MET": leadingHiggs_MET_dPhi_Arr,
 						"dphi_H2_MET": subleadingHiggs_MET_dPhi_Arr,
 						"dr_HH": diHiggs_dR_Arr, 
@@ -1648,8 +1647,17 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 					else:
 						region_cond = ak.ones_like(event_level.event_num) == 1
 				
-					#Boosted Taus
+					#Gen Level Histgograms
+				#	if (not(self.isData)):
+				#		h_Gen_X_Mass.fill(ak.ravel(event_level[ak.ravel(region_cond)].GenReco_Rad_Mass),weight=ak.ravel(event_level[ak.ravel(region_cond)].event_weight*CrossSec_Weight), region = region)
+				#		h_Gen_DiHiggs_Mass.fill(ak.ravel(event_level[ak.ravel(region_cond)].GenDi_Higgs_Mass),weight=ak.ravel(event_level[ak.ravel(region_cond)].event_weight*CrossSec_Weight), region = region)
+				#		print(ak.num(ak.ravel(event_level[ak.ravel(region_cond)].Gen_4Tau_Mass),axis=0))
+				#		print(ak.num(ak.ravel(event_level[ak.ravel(region_cond)].event_weight*CrossSec_Weight),axis=0))
+				#		h_Gen_FourTau_Mass.fill(ak.ravel(event_level[ak.ravel(region_cond)].Gen_4Tau_Mass),weight=ak.ravel(event_level[ak.ravel(region_cond)].event_weight*CrossSec_Weight), region = region)
+						
 
+                        
+					#Boosted Taus
 					if (self.nBoostedTau_Selec >= 1):
 						h_Leadingboostedtau_pT_Trigger.fill(ak.ravel(boostedtau[ak.argsort(boostedtau.pt,axis=1,ascending=False)][ak.ravel(region_cond)][:,0].pt),weight=ak.ravel(event_level[ak.ravel(region_cond)][ak.num(boostedtau[ak.ravel(region_cond)],axis=1) >= self.nBoostedTau_Selec].event_weight*CrossSec_Weight), region = region)
 						if (region == "All" and ak.num(boostedtau.pt,axis=0) > 0):
@@ -1898,6 +1906,12 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 					"n_GenTau_DeltaR": n_tau_DeltaR,
 					"n_GenEle_DeltaR": n_electron_DeltaR,
 					"n_GenMu_DeltaR": n_muon_DeltaR,
+
+					#Gen Distributions
+				#	"h_Gen_X_Mass": h_Gen_X_Mass,
+				#	"h_Gen_DiHiggs_Mass": h_Gen_DiHiggs_Mass,
+				#	"h_Gen_4Tau_Mass": h_Gen_FourTau_Mass,
+
 				}
 			}
 		except Exception as err:

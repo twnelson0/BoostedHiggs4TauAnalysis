@@ -8,7 +8,8 @@ import hist
 import os
 
 hep.style.use(hep.style.CMS)
-TABLEAU_COLORS = ['blue','orange','green','red','purple','brown','pink','olive','cyan','gray','indigo']
+TABLEAU_COLORS_BKG = ['blue','orange','green','red','purple','brown','greenyellow']
+TABLEAU_COLORS_SIG = ['pink','olive','cyan','gray','indigo']
 
 #Produce stacked histogram
 def StackPlot(signal_array,signal_list,background_array,background_list,data_hist,plot_name,axis_label,data_blind = False):
@@ -18,7 +19,7 @@ def StackPlot(signal_array,signal_list,background_array,background_list,data_his
 			blind = (0,3000),
 			stacked_components = background_array[:len(background_array)],
 			stacked_labels = background_list[:len(background_list)],
-			stacked_colors = TABLEAU_COLORS[:len(background_list)],
+			stacked_colors = TABLEAU_COLORS_BKG[:len(background_list)],
 			xlabel = axis_label,
 			model_uncertainty=True,
 			comparison = "ratio",
@@ -30,15 +31,15 @@ def StackPlot(signal_array,signal_list,background_array,background_list,data_his
 		#Stupid solution to make the points thicker (draw a copy of the data ontop of the previously produced ratio plot with thicker points)
 		hep.histplot(data_hist, blind = (0,3000), ax=ax_main, histtype="errorbar",markersize=20, yerr=True, color = "k") 
 		
-		#Add signal
-		#color_list = ['cyan', 'red', 'purple']
-		color_list = TABLEAU_COLORS[len(background_list):]
-		#for i_mass in range(3):
-		for i_mass in range(len(signal_list)):
-			hep.histplot(signal_array[i_mass], ax=ax_main, color = color_list[i_mass], linewidth = 3.2, label = signal_list[i_mass], histtype = "step")
 		#Add backgrounds again (if blinding only)
 		for i in range(len(background_array)):
-			hep.histplot(background_array[i], ax=ax_main, color = TABLEAU_COLORS[i], histtype= "fill")
+			hep.histplot(background_array[i], ax=ax_main, color = TABLEAU_COLORS_BKG[i], histtype= "fill")
+		#hep.histplot(background_array, ax=ax_main, color = TABLEAU_COLORS_BKG[:len(background_array)], histtype= "fill")
+		#Add signal
+		#for i_mass in range(len(signal_list)):
+		#	hep.histplot(signal_array[i_mass], ax=ax_main, color = TABLEAU_COLORS_SIG[i_mass], linewidth = 3.2, label = signal_list[i_mass], histtype = "step")
+		hep.histplot(signal_array, ax=ax_main, color = TABLEAU_COLORS_SIG, linewidth = 3.2, label = signal_list, histtype = "step")
+
 		
 		#Text, scaling and saving the plot
 		ax_main.legend(fontsize = 14)
@@ -46,6 +47,7 @@ def StackPlot(signal_array,signal_list,background_array,background_list,data_his
 	#	if (axis_label == r"Z-Boson Multiplicity" or axis_label == r"b-Jet Multiplicity"):
 	#		print("Log Scale")
 	#		ax_main.set_yscale('log')
+		ax_main.set_yscale('log')
 		hep.cms.label(data=True, ax = ax_main, text = "2018 Data Preliminary")	
 		plt.savefig(plot_name)
 		plt.close()
@@ -54,7 +56,7 @@ def StackPlot(signal_array,signal_list,background_array,background_list,data_his
 			data_hist = data_hist,
 			stacked_components = background_array[:len(background_array)],
 			stacked_labels = background_list[:len(background_list)],
-			stacked_colors = TABLEAU_COLORS[:len(background_list)],
+			stacked_colors = TABLEAU_COLORS_BKG[:len(background_list)],
 			xlabel = axis_label,
 			model_uncertainty=True,
 			comparison = "ratio",
@@ -62,18 +64,17 @@ def StackPlot(signal_array,signal_list,background_array,background_list,data_his
 			flow = "sum",
 		)
 		xlabel = ax_main.set_xlabel(axis_label)
+		ax_main.set_ylim(10**-4,100)
+
 		
 		#Stupid solution to make the points thicker (draw a copy of the data ontop of the previously produced ratio plot with thicker points)
 		hep.histplot(data_hist, ax=ax_main, histtype="errorbar",markersize=20, yerr=True, color = "k") 
 		
 		#Add signal
-		#color_list = ['cyan', 'red', 'purple']
-		color_list = TABLEAU_COLORS[len(background_list):]
 		#for i_mass in range(3):
         #print(signal_list)
-		print(color_list)
-		for i_mass in range(len(signal_list)):
-			hep.histplot(signal_array[i_mass], ax=ax_main, color = color_list[i_mass], linewidth = 3.2, label = signal_list[i_mass], histtype = "step")
+		#for i_mass in range(len(signal_list)):
+		hep.histplot(signal_array, ax=ax_main, color = TABLEAU_COLORS_SIG, linewidth = 3.2, label = signal_list, histtype = "step")
 		
 		#Text, scaling and saving the plot
 		ax_main.legend(fontsize = 14)
@@ -81,15 +82,19 @@ def StackPlot(signal_array,signal_list,background_array,background_list,data_his
 	#	if (axis_label == r"Z-Boson Multiplicity" or axis_label == r"b-Jet Multiplicity"):
 	#		print("Log Scale")
 	#		ax_main.set_yscale('log')
+
+	#	ax_comp.set_yscale('log')
 		hep.cms.label(data=True, ax = ax_main, text = "2018 Data Preliminary")	
+		ax_main.set_yscale('log')
+		#ax_main.semilogy()
 		plt.savefig(plot_name)
 		plt.close()
 
 if __name__ == "__main__":
 	#mass = "2000"
 	#mass_array = ["1000","2000","3000"]
-	mass_array = ["1","2","3"]
-	#mass_array = ["1","1p5","2","2p5","3"]
+	#mass_array = ["1","2","3"]
+	mass_array = ["1","1p5","2","2p5","3"]
 	region_array = ["All","ZCR","TCR","FakeCR","LowPurity","HighPurity"] 
 	#region_array = ["LowPurity"] 
 	
@@ -97,10 +102,17 @@ if __name__ == "__main__":
 	for region_name in region_array:
 		print(region_name)
 		#Neural Network Varaibles
-		var_array = ["radion_pt","vis_mass","vis_mass2","radion_eta","higgs1_dr","higgs2_dr","dphi_H1","dphi_H2",
-				"dphi_H1_MET","dphi_H2_MET","dr_HH","dphi_HH","dr_H1_Rad","dr_H2_Rad","dphi_rad_MET","H1OS","H2OS","numBJet","predictions","ZMult","RecoRadion_Mass"] #,"weight","predictions"]
+		#var_array = ["radion_pt","vis_mass","vis_mass2","radion_eta","higgs1_dr","higgs2_dr","dphi_H1","dphi_H2",
+		#		"dphi_H1_MET","dphi_H2_MET","dr_HH","dphi_HH","dr_H1_Rad","dr_H2_Rad","dphi_rad_MET","H1OS","H2OS","numBJet","predictions","ZMult","RecoRadion_Mass"] #,"weight","predictions"]
 
 		var_array = ["RecoRadion_Mass"]
+		#var_array = ["RecoRadion_Mass","dphi_H1","dphi_H2"]
+		
+	#	var_array = ["radion_pt","vis_mass","vis_mass2","radion_eta","higgs1_dr","higgs2_dr","dphi_H1","dphi_H2",
+	#			"dphi_H1_MET","dphi_H2_MET","dr_HH","dphi_HH","dr_H1_Rad","dr_H2_Rad","dphi_rad_MET"] #,"weight","predictions"]
+    
+	#	var_array = ["radion_pt", "vis_mass", "vis_mass2","radion_eta", "higgs2_dr", "higgs1_dr", "dphi_H1",
+    #             "dphi_H1_MET", "dphi_H2", "dphi_H2_MET", "dr_HH", "dr_H1_Rad", "dphi_HH", "dr_H2_Rad", "dphi_rad_MET"]
 		
 		#Variables for plotting
 		dict_plot_names = {"radion_pt": "radion_pT_AllMass_EitherOr_Trigger","vis_mass": "LeadingHiggs_AllMass_EitherOr_Trigger",
@@ -129,8 +141,8 @@ if __name__ == "__main__":
 		signal_file = ["Signal"]
 		background_list = [r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$","QCD"]
 		#signal_list = [r"MC Sample $m_X$ = 1 TeV",r"MC Sample $m_X$ = 2 TeV",r"MC Sample $m_X$ = 3 TeV"]
-		signal_list = [r"MC Sample $m_X$ = 1 TeV ($4\tau$)",r"MC Sample $m_X$ = 2 TeV ($4\tau$)",r"MC Sample $m_X$ = 3 TeV ($4\tau$)"]
-		#signal_list = [r"MC Sample $m_X$ = 1 TeV ($4\tau$)",r"MC Sample $m_X$ = 1.5 TeV ($4\tau$)",r"MC Sample $m_X$ = 2 TeV ($4\tau$)",r"MC Sample $m_X$ = 2.5 TeV ($4\tau$)",r"MC Sample $m_X$ = 3 TeV ($4\tau$)"]
+		#signal_list = [r"MC Sample $m_X$ = 1 TeV ($4\tau$)",r"MC Sample $m_X$ = 2 TeV ($4\tau$)",r"MC Sample $m_X$ = 3 TeV ($4\tau$)"]
+		signal_list = [r"MC Sample $m_X$ = 1 TeV ($4\tau$)",r"MC Sample $m_X$ = 1.5 TeV ($4\tau$)",r"MC Sample $m_X$ = 2 TeV ($4\tau$)",r"MC Sample $m_X$ = 2.5 TeV ($4\tau$)",r"MC Sample $m_X$ = 3 TeV ($4\tau$)"]
 	#	signal_list = [r"MC Sample $m_X$ = 1 TeV ($2V2\tau$)",r"MC Sample $m_X$ = 2 TeV ($2V2\tau$)",r"MC Sample $m_X$ = 3 TeV ($2V2\tau$)"]
 	#	signal_list = [r"MC Sample $m_X$ = 1 TeV ($4V$)",r"MC Sample $m_X$ = 2 TeV ($4V$)",r"MC Sample $m_X$ = 3 TeV ($4V$)"]
 	#	signal_list = [r"MC Sample $m_X$ = 1 TeV (All Final States)",r"MC Sample $m_X$ = 2 TeV (All Final States)",r"MC Sample $m_X$ = 3 TeV (All Final States)"]
@@ -166,6 +178,8 @@ if __name__ == "__main__":
 			
 			#Remove empty backgrounds
 			if (non_files_array == background_dict[background_type]):
+				print("Remove background type")
+				print(background_type)
 				Null_Backgrounds.append(background_type)
 			else:
 				for background in non_files_array:
@@ -202,27 +216,27 @@ if __name__ == "__main__":
 
 		#Histogram dictionaries
 		hist_dict_background = {
-				"radion_pt": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N1,0,500, label=r"Radion $p_T$ (GeV)").Weight(), 
-				"vis_mass": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N2,0,120, label=r"Leading di-$\tau$ Mass (GeV)").Weight(),
-				"vis_mass2": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N2,0,120, label=r"Subleading di-$\tau$ Mass (GeV)").Weight(),
-				"radion_eta": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N1,-5,5, label = r"Radion $\eta$").Weight(),
-				"higgs1_dr": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N1,0,5, label = r"Leading di-$\tau$ $\Delta$R").Weight(),
-				"higgs2_dr": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N1,0,5, label = r"Subleading di-$\tau$ $\Delta$R").Weight(),
-				"dphi_H1": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N1,-pi,pi, label = r"Subleading di-$\tau$ $\Delta \phi$").Weight(),
-				"dphi_H2": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N1,-pi,pi, label = r"Leading di-$\tau$ $\Delta \phi$").Weight(),
-				"dphi_H1_MET": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N1,-pi,pi, label = r"Leading Higgs MET $\Delta \phi$").Weight(),
-				"dphi_H2_MET": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N1,-pi,pi, label = r"Subleading Higgs MET $\Delta \phi$").Weight() ,
-				"dr_HH": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N1,0,5, label = r"Higgs $\Delta$R").Weight(),
-				"dphi_HH": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N1,-pi,pi, label = r"Higgs $\Delta \phi$").Weight(),
-				"dr_H1_Rad": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N1,0,5, label = r"Leading Higgs Radion $\Delta$R").Weight(),
-				"dr_H2_Rad": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N1,0,5, label = r"Subleading Higgs Radion $\Delta$R").Weight(),
-				"dphi_rad_MET": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N1,-pi,pi, label = r"Radion MET $\Delta \phi$").Weight(),
-				"H1OS": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name = "background").Reg(11,-5,5,label = r"Leading Higgs Electric Charge").Weight(),
-				"H2OS": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name = "background").Reg(11,-5,5,label = r"Subleading Higgs Electric Charge").Weight(),
-				"numBJet": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(6,0,6, label = r"B Jet Multiplicity").Weight(),
-				"ZMult": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(6,0,6, label = r"Z Boson Multiplicity").Weight(),
-				"predictions": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Reg(N1,0,1.0, label = r"Neural Network Model Output").Weight(),
-				"RecoRadion_Mass": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$"],name="background").Var(binning_4tau, label = r"Reconstructed Radion Mass (GeV)").Weight(),
+				"radion_pt": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N1,0,500, label=r"Radion $p_T$ (GeV)").Weight(), 
+				"vis_mass": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N2,0,120, label=r"Leading di-$\tau$ Mass (GeV)").Weight(),
+				"vis_mass2": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N2,0,120, label=r"Subleading di-$\tau$ Mass (GeV)").Weight(),
+				"radion_eta": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N1,-5,5, label = r"Radion $\eta$").Weight(),
+				"higgs1_dr": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N1,0,5, label = r"Leading di-$\tau$ $\Delta$R").Weight(),
+				"higgs2_dr": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N1,0,5, label = r"Subleading di-$\tau$ $\Delta$R").Weight(),
+				"dphi_H1": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N1,-pi,pi, label = r"Subleading di-$\tau$ $\Delta \phi$").Weight(),
+				"dphi_H2": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N1,-pi,pi, label = r"Leading di-$\tau$ $\Delta \phi$").Weight(),
+				"dphi_H1_MET": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N1,-pi,pi, label = r"Leading Higgs MET $\Delta \phi$").Weight(),
+				"dphi_H2_MET": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N1,-pi,pi, label = r"Subleading Higgs MET $\Delta \phi$").Weight() ,
+				"dr_HH": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N1,0,5, label = r"Higgs $\Delta$R").Weight(),
+				"dphi_HH": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N1,-pi,pi, label = r"Higgs $\Delta \phi$").Weight(),
+				"dr_H1_Rad": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N1,0,5, label = r"Leading Higgs Radion $\Delta$R").Weight(),
+				"dr_H2_Rad": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N1,0,5, label = r"Subleading Higgs Radion $\Delta$R").Weight(),
+				"dphi_rad_MET": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N1,-pi,pi, label = r"Radion MET $\Delta \phi$").Weight(),
+				"H1OS": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name = "background").Reg(11,-5,5,label = r"Leading Higgs Electric Charge").Weight(),
+				"H2OS": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name = "background").Reg(11,-5,5,label = r"Subleading Higgs Electric Charge").Weight(),
+				"numBJet": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(6,0,6, label = r"B Jet Multiplicity").Weight(),
+				"ZMult": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(6,0,6, label = r"Z Boson Multiplicity").Weight(),
+				"predictions": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N1,0,1.0, label = r"Neural Network Model Output").Weight(),
+				"RecoRadion_Mass": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Var(binning_4tau, label = r"Reconstructed Radion Mass (GeV)").Weight(),
 			}
 
 		hist_dict_signal = {
@@ -362,6 +376,7 @@ if __name__ == "__main__":
 			
 			data_hist = hist_dict_data[hist_name][{"data": "Data"}]
 			for background in background_list:
+				print(background)
 				background_array.append(hist_dict_background[hist_name][{"background": background}])
 
 			#Generate plots

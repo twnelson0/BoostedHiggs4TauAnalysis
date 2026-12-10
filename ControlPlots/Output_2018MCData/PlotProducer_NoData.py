@@ -52,7 +52,7 @@ if __name__ == "__main__":
 
 	coffea_file = args.File
 
-	n_mass_points = 3 #Number of signal mass points (effects logic of how plots are produced)
+	n_mass_points = 5 #Number of signal mass points (effects logic of how plots are produced)
 
 	#Dictionaries and arrays with information on plot constrution, naming and samples
 	four_tau_hist_list = [
@@ -71,7 +71,8 @@ if __name__ == "__main__":
             #"ZMultElec", "ZMultMuon"
 			#"DBT_LeadTau", "DBT_SubleadTau", "DBT_ThirdleadTau", "DBT_FourthleadTau"
 			#"DBT_LeadTau", "DBT_SubleadTau", "DBT_ThirdleadTau", "DBT_FourthleadTau"
-			"DBT_LeadIsoTau", "DBT_SubleadIsoTau", "DBT_ThirdleadIsoTau", "DBT_FourthleadIsoTau"
+			#"DBT_LeadIsoTau", "DBT_SubleadIsoTau", "DBT_ThirdleadIsoTau", "DBT_FourthleadIsoTau",
+            "h_Gen_X_Mass", "h_Gen_DiHiggs_Mass", "h_Gen_4Tau_Mass"
 			]
 
 	#Additional boosted tau distributions to pull based on boosted tau requirements
@@ -99,7 +100,8 @@ if __name__ == "__main__":
 	background_list_test = [r"$ZZ \rightarrow 4l$"]
 	background_list_ttbar_ZZ4l_Signal = [r"$t\bar{t}$", r"$ZZ \rightarrow 4l$", r"Signal 1 TeV (4$\tau$)",r"Signal 2 TeV (4$\tau$)",r"Signal 3 TeV (4$\tau$)"]
 	background_list_none = []
-	background_list = background_list_ttbar_ZZ4l_Signal
+	background_list_signal_only = [r"Signal 1 TeV (4$\tau$)",r"Signal 1.5 TeV (4$\tau$)", r"Signal 2 TeV (4$\tau$)",r"Signal 2.5 TeV (4$\tau$)",r"Signal 3 TeV (4$\tau$)"] 
+	background_list = background_list_signal_only
 	background_plot_names = {r"$t\bar{t}$" : "_ttbar_", r"$t\bar{t}$ Hadronic" : "_ttbarHadronic_", r"$t\bar{t}$ Semileptonic" : "_ttbarSemilepton_",
 			r"$t\bar{t}$ 2L2Nu" : "_ttbar2L2Nu_", r"Drell-Yan+Jets": "_DYJets_", "Di-Bosons" : "_DiBosons_", "Single Top": "_SingleTop_", "QCD" : "_QCD_", 
 			"W+Jets" : "_WJets_", r"$ZZ \rightarrow 4l$" : "_ZZ4l_", r"$ZZ \rightarrow 4l$ Test": "_ZZ4lTest_", r"$ZZ \rightarrow 4l$ Control": "_ZZ4lControl_",
@@ -123,8 +125,10 @@ if __name__ == "__main__":
 			r"$ZZ \rightarrow 4l$" : ["ZZ4l"],
 			"QCD": ["QCD_HT50to100","QCD_HT100to200","QCD_HT200to300","QCD_HT300to500","QCD_HT500to700","QCD_HT700to1000","QCD_HT1000to1500","QCD_HT1500to2000","QCD_HT2000toInf"],
 			r"Signal 2 TeV (4$\tau$)": ["Signal_4Tau_2TeV"],
+			r"Signal 2.5 TeV (4$\tau$)": ["Signal_4Tau_2p5TeV"],
 			r"Signal 3 TeV (4$\tau$)": ["Signal_4Tau_3TeV"],
 			r"Signal 1 TeV (4$\tau$)": ["Signal_4Tau_1TeV"],
+			r"Signal 1.5 TeV (4$\tau$)": ["Signal_4Tau_1p5TeV"],
 			r"Signal 2 TeV (2V2$\tau$)": ["Signal_2V2Tau_2TeV"],
 			r"Signal 3 TeV (2V2$\tau$)": ["Signal_2V2Tau_3TeV"],
 			r"Signal 1 TeV (2V2$\tau$)": ["Signal_2V2Tau_1TeV"],
@@ -139,6 +143,8 @@ if __name__ == "__main__":
 	all_sample_array = []
 	for background in background_list:
 		all_sample_array.append(background_dict[background])
+	
+
 	
 	#Dictinary with file names
 	trigger_name = "BothTriggers"
@@ -197,51 +203,14 @@ if __name__ == "__main__":
 		"DBT_SubleadIsoTau": "SubleadIsoTauRawDBTScore_Trigger" + "-" + trigger_name + "_" + region_dict[args.ControlRegion],
 		"DBT_ThirdleadIsoTau": "ThirdleadIsoTauRawDBTScore_Trigger" + "-" + trigger_name + "_" + region_dict[args.ControlRegion],
 		"DBT_FourthleadIsoTau": "FourthleadIsoTauRawDBTScore_Trigger" + "-" + trigger_name + "_" + region_dict[args.ControlRegion],
+		"h_Gen_X_Mass": "GenRadionMass" + "_" + region_dict[args.ControlRegion],
+		"h_Gen_DiHiggs_Mass": "GenDiHiggsMass" + "_" + region_dict[args.ControlRegion],
+		"h_Gen_4Tau_Mass": "Gen4TauMass" + "_" + region_dict[args.ControlRegion],
 	}
 
 
 	#Import coffea files with histograms
 	coffea_input = util.load(coffea_file)
-
-	#Print the abount of data
-#	print("=============================================")
-#	print("Number of data events after all selections: %d"%(coffea_input["Data_Mu"]["Event_Count"] + coffea_input["Data_HT"]["Event_Count"]))
-#	print("=============================================")
-#	print("=============================================")
-#	print("Number of data events after 4tau selection: %d"%(coffea_input["Data_Mu"]["n_4thLeadBoostedTau"] + coffea_input["Data_HT"]["n_4thLeadBoostedTau"]))
-#	print("=============================================")
-#	print("=============================================")
-#	print("Number of data events after visable mass selection: %d"%(coffea_input["Data_Mu"]["n_VisMass"] + coffea_input["Data_HT"]["n_VisMass"]))
-#	print("=============================================")
-#	print("=============================================")
-#	print("Number of data events after topology selection: %d"%(coffea_input["Data_Mu"]["n_Higgs_dR"] + coffea_input["Data_HT"]["n_Higgs_dR"]))
-#	print("=============================================")
-#	
-#	print("=============================================")
-#	print("Number of muon data events after all selections: %d"%(coffea_input["Data_Mu"]["Event_Count"]))
-#	print("=============================================")
-#	print("=============================================")
-#	print("Number of Muon data events after 4tau selection: %d"%(coffea_input["Data_Mu"]["n_4thLeadBoostedTau"]))
-#	print("=============================================")
-#	print("=============================================")
-#	print("Number of Muon data events after visable mass selection: %d"%(coffea_input["Data_Mu"]["n_VisMass"]))
-#	print("=============================================")
-#	print("=============================================")
-#	print("Number of Muon data events after topology selection: %d"%(coffea_input["Data_Mu"]["n_Higgs_dR"]))
-#	print("=============================================")
-#    
-#	print("=============================================")
-#	print("Number of JetHT data events after all selections: %d"%(coffea_input["Data_HT"]["Event_Count"]))
-#	print("=============================================")
-#	print("=============================================")
-#	print("Number of JetHT data events after 4tau selection: %d"%(coffea_input["Data_HT"]["n_4thLeadBoostedTau"]))
-#	print("=============================================")
-#	print("=============================================")
-#	print("Number of JetHT data events after visable mass selection: %d"%(coffea_input["Data_HT"]["n_VisMass"]))
-#	print("=============================================")
-#	print("=============================================")
-#	print("Number of JetHT data events after topology selection: %d"%(coffea_input["Data_HT"]["n_Higgs_dR"]))
-#	print("=============================================")
 
 	#print("Number of events prior to selections: %d"%coffea_input["Data_Mu"]["n_Skim"])
 	#print("Number of events after Trigger selection: %d"%(coffea_input["Data_Mu"]["n_Trigger"]+coffea_input["Data_HT"]["n_Trigger"]))
@@ -283,7 +252,7 @@ if __name__ == "__main__":
 	#Produce N-1 and cutflow plots for data
 	#figcut, axcut = plt.subplots()
 	#coffea_input["Data_Mu"]["Mini_Cutflow"].plot1d(ax = axcut)
-	#plt.savefig("Data_Cutflow_Plot.png")
+	#plt.savefig("Data_Cutflow_Plot.png")	
     
 	#figcut, axcut = plt.subplots()
 	#coffea_input["Data_Mu"]["Mini_NMinus1"].plot1d(ax = axcut)
@@ -307,6 +276,34 @@ if __name__ == "__main__":
 		for background_type in background_list: #When combining samples into larger categories need to restore this logic
 			background_array = []
 			backgrounds = background_dict[background_type]
+	
+			#Produce individual Gen Mass distirbutions
+			for hist_type in four_tau_hist_list:
+				x_min = 0
+				x_max = 3400
+
+				if (background_type ==r"Signal 1 TeV (4$\tau$)"):
+					x_min = 990
+					x_max = 1010
+				if (background_type ==r"Signal 1.5 TeV (4$\tau$)"):
+					x_min = 1490 
+					x_max = 1510 
+				if (background_type ==r"Signal 2 TeV (4$\tau$)"):
+					x_min = 1990
+					x_max = 2010
+				if (background_type ==r"Signal 2.5 TeV (4$\tau$)"):
+					x_min = 2490 
+					x_max = 2510 
+				if (background_type ==r"Signal 3 TeV (4$\tau$)"):
+					x_min = 2990
+					x_max = 3010
+				
+				fig,ax_temp = plt.subplots()
+				axis_label = coffea_input[backgrounds[0]][hist_name][{"region": args.ControlRegion}].axes[0].label
+				coffea_input[backgrounds[0]][hist_name][{"region": args.ControlRegion}].plot(ax=ax_temp)
+				plt.xlim(x_min,x_max)	
+				plt.savefig(four_tau_names[hist_name] + "_" + backgrounds[0])
+
 
 						
 			#Loop over all backgrounds
@@ -342,14 +339,18 @@ if __name__ == "__main__":
 						#if ((hist_name == "DBT_Dist" or hist_name == "MVA_Dist") and background == "Signal_3TeV"):
 						#	crnt_hist = coffea_input[background][hist_name][{"region": args.ControlRegion}][0::rebin_val*1j]*0.1
 						#else:
-						crnt_hist = coffea_input[background][hist_name][{"region": args.ControlRegion}][0::rebin_val*1j]
+						crnt_hist = coffea_input[background][hist_name][{"region": args.ControlRegion}][0::rebin_val*1j]#*1/coffea_input[background]["N_Events"]
 					else:
 						#if ((hist_name == "DBT_Dist" or hist_name == "MVA_Dist") and background == "Signal_3TeV"):
 						#	crnt_hist = coffea_input[background][hist_name][{"region": args.ControlRegion}][0::rebin_val*1j]*0.1
 						#else:
-						crnt_hist += coffea_input[background][hist_name][{"region": args.ControlRegion}][0::rebin_val*1j]
+						crnt_hist += coffea_input[background][hist_name][{"region": args.ControlRegion}][0::rebin_val*1j]#*1/coffea_input[background]["N_Events"]
 					if (background == backgrounds[-1]):
 						temp_hist_dict[background_type] = crnt_hist 
+						print("Number of Resoances in " + str(background) + " is: %d"%coffea_input[background]["N_Events"])
+						print("Number of Events in " + str(background) + " is: %d"%coffea_input[background]["N_Events_Raw"])
+						#print("Number of Events with unexpected number of Higgs in " + str(background) + " is: %d"%coffea_input[background]["N_OddGenHiggsEvents"])
+						#print("Number of Events with unexpected number of Tau in " + str(background) + " is: %d"%coffea_input[background]["N_OddGenTauEvents"])
 					
 					#These are for plotting all samples only
 					#crnt_hist = coffea_input[background][hist_name][{"region": args.ControlRegion}]
@@ -385,7 +386,8 @@ if __name__ == "__main__":
 		if (hist_name == "Leadingmuon_eta_Trigg"):
 			axis_label = r"Leading $\mu$ $\eta$"
 		else:
-			axis_label = coffea_input["ZZ4l"][hist_name][{"region": args.ControlRegion}].axes[0].label
+			#axis_label = coffea_input["ZZ4l"][hist_name][{"region": args.ControlRegion}].axes[0].label
+			axis_label = coffea_input["Signal_4Tau_2TeV"][hist_name][{"region": args.ControlRegion}].axes[0].label
 		
 	#	fig, ax_main, ax_comp = hep.comp.data_model(
 	#		data_hist = coffea_input["Data_Mu"][hist_name][{"region": args.ControlRegion}][0::rebin_val*1j] + coffea_input["Data_HT"][hist_name][{"region": args.ControlRegion}][0::rebin_val*1j],  
@@ -405,7 +407,7 @@ if __name__ == "__main__":
 		#hep.histplot(coffea_input["Data_Mu"][hist_name][{"region": args.ControlRegion}][0::rebin_val*1j] + coffea_input["Data_HT"][hist_name][{"region": args.ControlRegion}][0::rebin_val*1j], ax=ax_main, histtype="errorbar",markersize=20, yerr=True, color = "k") 
 
 		#Add backgrounds
-		for i in range(len(background_array) - 3):
+		for i in range(len(background_array) - 5):
 			hep.histplot(background_array[i], ax = ax_main, label = background_list[i], color = TABLEAU_COLORS[i], histtype = "fill")
 		
 		#Add signal
@@ -418,7 +420,7 @@ if __name__ == "__main__":
 		xlabel = ax_main.set_xlabel(axis_label)
 		#Text, scaling and saving the plot
 		ax_main.legend(fontsize = 14)
-		ax_main.set_yscale('log')
+		#ax_main.set_yscale('log')
 		hep.yscale_legend(ax_main,soft_fail=True)
 		hep.cms.label(data=True, ax = ax_main, text = "2018 Data Preliminary")	
 		plt.savefig(four_tau_names[hist_name] + "_" + str(args.NumberTau) + "TauSelec")

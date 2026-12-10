@@ -64,8 +64,9 @@ def prepare_data(input_dir):
     #samples = ['output_ZZ_odd', 'out_2000_odd']
     #samples = ["ZZ4l","Signal"]
     #samples = ["Signal_4Tau_1TeV","Signal_4Tau_2TeV","Signal_4Tau_3TeV",#"TTToHadronic",
-    #samples = ["Signal_4Tau_1TeV","Signal_4Tau_1p5TeV","Signal_4Tau_2TeV","Signal_4Tau_2p5TeV","Signal_4Tau_3TeV",#"TTToHadronic",
-    samples = ["Signal_4Tau_1TeV","Signal_4Tau_2TeV","Signal_4Tau_3TeV",
+    samples = ["Signal_4Tau_1TeV","Signal_4Tau_1p5TeV","Signal_4Tau_2TeV","Signal_4Tau_2p5TeV","Signal_4Tau_3TeV",#"TTToHadronic",
+    #samples = ["Signal_4Tau_1p5TeV","Signal_4Tau_2TeV","Signal_4Tau_2p5TeV","Signal_4Tau_3TeV",#"TTToHadronic",
+    #samples = ["Signal_4Tau_1TeV","Signal_4Tau_2TeV","Signal_4Tau_3TeV",
 #			"Signal_2V2Tau_1TeV","Signal_2V2Tau_2TeV","Signal_2V2Tau_3TeV",
 #			"Signal_4V_1TeV","Signal_4V_2TeV","Signal_4V_3TeV",
 			"TTTo2L2Nu","TTToSemiLeptonic",#"TTToHadronic",

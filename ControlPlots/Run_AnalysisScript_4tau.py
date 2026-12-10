@@ -430,17 +430,20 @@ if __name__ == "__main__":
 			#"Signal_2TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_2TeV_DBT[:5]],
 			#"Signal_3TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_3TeV_DBT[:5]],
 			#"Signal_1TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_1TeV_DBT[:5]]
-			"Signal_4Tau_2TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_2TeV_DBT[:5]],
-			"Signal_4Tau_2p5TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_2p5TeV_DBT[:5]],
-			"Signal_4Tau_3TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_3TeV_DBT[:5]],
-			"Signal_4Tau_1TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_1TeV_DBT[:5]],
-			"Signal_4Tau_1p5TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_1p5TeV_DBT[:5]],
-			"Signal_2V2Tau_2TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_2V2Tau_2TeV_DBT[:5]],
-			"Signal_2V2Tau_3TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_2V2Tau_3TeV_DBT[:5]],
-			"Signal_2V2Tau_1TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_2V2Tau_1TeV_DBT[:5]],
-			"Signal_4V_2TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4V_2TeV_DBT[:5]],
-			"Signal_4V_3TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4V_3TeV_DBT[:5]],
-			"Signal_4V_1TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4V_1TeV_DBT[:5]],
+			"Signal_4Tau_2TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_2TeV_DBT[:10]],
+			"Signal_4Tau_2p5TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_2p5TeV_DBT[:10]],
+			"Signal_4Tau_3TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_3TeV_DBT[:10]],
+			"Signal_4Tau_1TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_1TeV_DBT[:10]],
+			"Signal_4Tau_1p5TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4Tau_1p5TeV_DBT[:10]],
+			"TTToSemiLeptonic": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in TTToSemiLeptonic_2018_DBT[:10]],
+			"TTTo2L2Nu": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in TTTo2L2Nu_2018_DBT[:10]],
+			"ZZ4l": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in ZZ4L_2018_DBT[:10]],
+		#	"Signal_2V2Tau_2TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_2V2Tau_2TeV_DBT[:5]],
+		#	"Signal_2V2Tau_3TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_2V2Tau_3TeV_DBT[:5]],
+		#	"Signal_2V2Tau_1TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_2V2Tau_1TeV_DBT[:5]],
+		#	"Signal_4V_2TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4V_2TeV_DBT[:5]],
+		#	"Signal_4V_3TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4V_3TeV_DBT[:5]],
+		#	"Signal_4V_1TeV": ["root://cmsxrootd.hep.wisc.edu//" + file[6:] for file in Signal_HH_4V_1TeV_DBT[:5]],
 		}
 
 	file_dict_full_MVA = {
@@ -528,7 +531,8 @@ if __name__ == "__main__":
 	#WP_Array = np.linspace(start=0.85,stop=0.95,num=11) 
 	#WP_Array = [0.92]
 	#WP_Array = [0.0, 0.932]
-	WP_Array = [0.932]
+	#WP_Array = [0.932]
+	WP_Array = [0.85]
 	#WP_Array = [0.0,0.85,0.86,0.87,0.89,0.88,0.90,0.91,0.92,0.93,0.94,0.95,0.96]
 	#WP_Array = [0.931,0.932,0.933,0.934,0.935,0.936,0.937,0.938,0.939]
 	trigger_bit = 3
@@ -538,7 +542,7 @@ if __name__ == "__main__":
 		for wp in WP_Array:
 			print("About to run processor")
 			#Set up parquet directory
-			dir_name = "ParquetFiles_" + str(time.gmtime()[0]) + "_" + str(time.gmtime()[1]) + "_" + str(time.gmtime()[2]) + "_" + str(time.gmtime()[3]) + str(time.gmtime()[4])
+			dir_name = "ParquetFiles_" + str(time.gmtime()[0]) + "_" + str(time.gmtime()[1]) + "_" + str(time.gmtime()[2]) + "_" + str(time.gmtime()[3]) + str(time.gmtime()[4]) + "_SignalScaledto1pb"
 			try:
 			    os.mkdir("/hdfs/store/user/twnelson/HH4Tau_EtAl/Parquet_Files/2018/" + dir_name)
 			except FileExistError:
@@ -559,13 +563,15 @@ if __name__ == "__main__":
 			print("It takes about %.1f s to run the coffea processor with %d boosted tau selections"%(time_running,n_taus))
 			
 			#Save coffea file
-			out_file = "Null_Null.coffea"
+			#out_file = "Null_Null.coffea"
 			if (wp == 0.0):
 				outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_4TauSamples_MVAWP_p" + str(wp)[2:] + "_FullDataMC_AllSignal_LoosePt_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026_Dup.coffea")
 				#outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_4TauSamples_MVAWP_p" + str(wp)[2:] + "_Signal_WithChargeHist_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026.coffea")
 			if (wp != 0.0):
-				outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_AllFinalState_DBTWP_p" + str(wp)[2:] + "_FullDataMC_AllSignal_Withp5_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026_FixedSigCrossSecWeight_Redo.coffea")
-				#outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_AllFinalState_DBTWP_p" + str(wp)[2:] + "_ZZTTBar_IntegerSignalOnly_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026_WithDBTOrderedScores.coffea")
+				outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_AllFinalState_DBTWP_p" + str(wp)[2:] + "_FullDataMC_AllSignal_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026_SignalScaledto1pb.coffea")
+				#outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_AllFinalState_DBTWP_p" + str(wp)[2:] + "_FullDataMC_AllSignal_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026_LoosenedDBTScore.coffea")
+				#outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_AllFinalState_DBTWP_p" + str(wp)[2:] + "_ZZTTBar_IntegerSignalOnly_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026_FurtherLoosenedDBTScore.coffea")
+				#outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"TestTestTest.coffea") 
 				#outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_4TauSamples_DBTWP_p" + str(wp)[2:] + "_OopsAllSignal_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026.coffea")
 				#outfile = os.path.join(os.getcwd() + "/Output_2018MCData/", f"output_{n_taus}_boosted_tau_selec_4TauSamples_DBTWP_p" + str(wp)[2:] + "_Signal_WithChargeHist_" + trigger_bit_dict[trigger_bit]	+ "_Coffea2026.coffea")
 			
