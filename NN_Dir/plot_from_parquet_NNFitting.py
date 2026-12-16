@@ -340,7 +340,7 @@ if __name__ == "__main__":
 			#	else:
 			#    	hist_dict_signal[hist_name].fill(r"$m_\phi$ = %s.5 TeV"%mass[0],signal_input_dict[mass][hist_name].to_numpy(),weight=signal_input_dict[mass]["weight"].to_numpy())
 			for signal in signal_list:
-				non_neg_weights = ak.where(signal_input_dict[signal]["weight"] < 0, 1e-3, signal_input_dict[signal]["weight"]) 
+				non_neg_weights = ak.where(signal_input_dict[signal]["weight"] < 0, 1e-3, signal_input_dict[signal]["weight"])*2*(0.6)*(0.6)*1000
 				#hist_dict_signal[hist_name].fill(signal, signal_input_dict[signal][hist_name].to_numpy(),weight=signal_input_dict[signal]["weight"].to_numpy())
 				hist_dict_signal[hist_name].fill(signal, signal_input_dict[signal][hist_name].to_numpy(),weight=non_neg_weights.to_numpy())
 

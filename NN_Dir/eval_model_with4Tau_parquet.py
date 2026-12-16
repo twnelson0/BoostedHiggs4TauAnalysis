@@ -96,8 +96,7 @@ if __name__ == "__main__":
 			#"Signal_4V_1TeV",
 			#"Signal_4V_2TeV",
 			#"Signal_4V_3TeV"]
-	file_loc = "/hdfs/store/user/twnelson/HH4Tau_EtAl/Parquet_Files/2018/ParquetFiles_2026_11_11_1952/"
-	#file_loc = args.InputDir
+	file_loc = args.InputDir
 
 	for file_name in file_array:
 		if not(os.path.isfile(file_loc + file_name + ".parquet")):

@@ -86,6 +86,7 @@ def StackPlot(signal_array,signal_list,background_array,background_list,data_his
 if __name__ == "__main__":
 	
 	mass_array = ["1","1.5","2","2.5","3"]
+	#mass_array = ["1.5","2","2.5","3"]
 	#mass_array = ["1","2","3"]
 	#mass_array = ["2"]
 	#mass = "2000"
@@ -108,6 +109,8 @@ if __name__ == "__main__":
 
 		#dir_array = ["TTCR_0jet", "ZCR_0jet", "highPurity_0jet", "lowPurity_0jet", "fakeCR_0jet"] #, "NullCR_0jet"] #ROOT file directories
 		dir_array = ["TTCR_0jet", "ZCR_0jet", "fakeCR_0jet","lowPurity_0jet", "highPurity_0jet"] #, "NullCR_0jet"] #ROOT file directories
+		#dir_array = ["TTCR_0jet", "ZCR_0jet", "fakeCR_0jet","lowPurity_0jet", "highPurity_0jet", "signalRegion"]
+		#dir_array = ["signalRegion"]
 		#dir_array = ["TTCR_0jet", "ZCR_0jet", "lowPurity_0jet", "highPurity_0jet"] #, "NullCR_0jet"] #ROOT file directories
 		#dir_array = ["fakeCR_0jet"] #, "NullCR_0jet"] #ROOT file directories
 		#dir_array = ["TTCR_0jet", "ZCR_0jet", "highPurity_0jet", "lowPurity_0jet"] #, "NullCR_0jet"] #ROOT file directories
@@ -117,7 +120,8 @@ if __name__ == "__main__":
 					"ZCR_0jet": "ZCR", 
 					"fakeCR_0jet": "FakeCR",
 					"lowPurity_0jet": "LowPurity", 
-					"highPurity_0jet": "HighPurity"
+					"highPurity_0jet": "HighPurity",
+					"signalRegion": "SignalRegion"
 				}
 
 		num_events_dict = {"TTT" : 0, 
@@ -145,10 +149,12 @@ if __name__ == "__main__":
 				print(file_type)
 				#print(file_type)
 				#RecoRadion_Hist = hist.Hist.new.Regular(30,0,3000).Double()
-				if (curnt_dir == "highPurity_0jet"):
+				if (curnt_dir == "highPurity_0jet" or curnt_dir == "signalRegion"):
 					#RecoRadion_Hist = hist.Hist.new.Variable([0,250,500,750,1000,1500,2000,3000]).Double()
 					RecoRadion_Hist = hist.Hist.new.Variable([0,500,750,1000,1500,2000,3000]).Weight()
 					#RecoRadion_Hist.GetDefaultSumw2()
+				elif (curnt_dir == "lowPurity_0jet"):
+					RecoRadion_Hist = hist.Hist.new.Variable([0,400,3000]).Weight()
 				else:
 					RecoRadion_Hist = hist.Hist.new.Variable([0,3000]).Weight()
 					#RecoRadion_Hist.GetDefaultSumw2()
@@ -200,7 +206,6 @@ if __name__ == "__main__":
 						reco_rad_mass = input_var_struct[np.bitwise_or(input_var_struct["H1OS"] != 0, input_var_struct["H2OS"] != 0)]["RecoRadion_Mass"] #Select for charged Higgs
 						if (file_type != "data_obs"):
 							weight_input = input_var_struct[np.bitwise_or(input_var_struct["H1OS"] != 0, input_var_struct["H2OS"] != 0)]["weight"]
-						#if (file_type == "Radion_4Tau_" + mass):
 						s_fakecr = set(ak.to_list(input_var_struct[np.bitwise_or(input_var_struct["H1OS"] != 0, input_var_struct["H2OS"] != 0)]["evnt_indx"]))
 					if (curnt_dir == "highPurity_0jet"):
 						input_var_struct = input_var_struct[np.bitwise_and(input_var_struct["ZMult"] == 0,input_var_struct["numBJet"] == 0)]
@@ -218,6 +223,13 @@ if __name__ == "__main__":
 						reco_rad_mass = input_var_struct[input_var_struct["predictions"] < 0.7]["RecoRadion_Mass"]
 						#if (file_type == "Radion_4Tau_" + mass):
 						s_lowpurity = set(ak.to_list(input_var_struct[input_var_struct["predictions"] < 0.7]["evnt_indx"]))
+					if (curnt_dir == "signalRegion"):
+						input_var_struct = input_var_struct[np.bitwise_and(input_var_struct["ZMult"] == 0,input_var_struct["numBJet"] == 0)]
+						input_var_struct = input_var_struct[np.bitwise_and(input_var_struct["H1OS"] == 0, input_var_struct["H2OS"] == 0)]
+						if (file_type != "data_obs"):
+							weight_input = input_var_struct["weight"]
+						reco_rad_mass = input_var_struct["RecoRadion_Mass"]
+						#if (file_type == "Radion_4Tau_" + mass):
 
 					#Append data to histogram
 					if (file_type == "data_obs"):
@@ -225,8 +237,8 @@ if __name__ == "__main__":
 					else:
 						weight_non_neg = ak.where(weight_input < 0, 1e-3, weight_input)
 						if ("Radion" in file_type): #This is a temporary stop gap measure to handle the fact that this isn't applied in the processor
-							#RecoRadion_Hist.fill(reco_rad_mass,weight=weight_non_neg*2*(0.06)*(0.06))
 							RecoRadion_Hist.fill(reco_rad_mass,weight=weight_non_neg*2*(0.06)*(0.06))
+							#RecoRadion_Hist.fill(reco_rad_mass,weight=weight_non_neg*2*(0.06)*(0.06)*1000)
 						else:
 							RecoRadion_Hist.fill(reco_rad_mass,weight=weight_non_neg)
 					
@@ -249,7 +261,7 @@ if __name__ == "__main__":
 						#input_dir[file_type] = RecoRadion_Hist
 						print(curnt_dir)
 						print(file_type)
-						if (file_type != "Radion_4Tau_" + mass and mass == "1"):
+						if (file_type != "Radion_4Tau_" + mass and mass == mass_array[0]):
 							print("Writing out Background")
 							file[curnt_dir + "/" + file_type] = RecoRadion_Hist
 							print(RecoRadion_Hist)
@@ -265,7 +277,7 @@ if __name__ == "__main__":
 						#input_dir[file_type] = RecoRadion_Hist
 						print(curnt_dir)
 						print(file_type)
-						if (file_type != "Radion_4Tau_" + mass and mass == "1"):
+						if (file_type != "Radion_4Tau_" + mass and mass == mass_array[0]):
 							print("Writing out Background")
 							file[curnt_dir + "/" + file_type] = RecoRadion_Hist
 							print(RecoRadion_Hist)

@@ -38,7 +38,7 @@ def StackPlot(signal_array,signal_list,background_array,background_list,data_his
 		#Add signal
 		#for i_mass in range(len(signal_list)):
 		#	hep.histplot(signal_array[i_mass], ax=ax_main, color = TABLEAU_COLORS_SIG[i_mass], linewidth = 3.2, label = signal_list[i_mass], histtype = "step")
-		hep.histplot(signal_array, ax=ax_main, color = TABLEAU_COLORS_SIG, linewidth = 3.2, label = signal_list, histtype = "step")
+		hep.histplot(signal_array, ax=ax_main, color = TABLEAU_COLORS_SIG[:len(signal_list)], linewidth = 3.2, label = signal_list, histtype = "step")
 
 		
 		#Text, scaling and saving the plot
@@ -47,7 +47,7 @@ def StackPlot(signal_array,signal_list,background_array,background_list,data_his
 	#	if (axis_label == r"Z-Boson Multiplicity" or axis_label == r"b-Jet Multiplicity"):
 	#		print("Log Scale")
 	#		ax_main.set_yscale('log')
-		ax_main.set_yscale('log')
+		#ax_main.set_yscale('log')
 		hep.cms.label(data=True, ax = ax_main, text = "2018 Data Preliminary")	
 		plt.savefig(plot_name)
 		plt.close()
@@ -64,7 +64,7 @@ def StackPlot(signal_array,signal_list,background_array,background_list,data_his
 			flow = "sum",
 		)
 		xlabel = ax_main.set_xlabel(axis_label)
-		ax_main.set_ylim(10**-4,100)
+		#ax_main.set_ylim(10**-4,100)
 
 		
 		#Stupid solution to make the points thicker (draw a copy of the data ontop of the previously produced ratio plot with thicker points)
@@ -79,13 +79,9 @@ def StackPlot(signal_array,signal_list,background_array,background_list,data_his
 		#Text, scaling and saving the plot
 		ax_main.legend(fontsize = 14)
 		hep.yscale_legend(ax_main,soft_fail=True)
-	#	if (axis_label == r"Z-Boson Multiplicity" or axis_label == r"b-Jet Multiplicity"):
-	#		print("Log Scale")
-	#		ax_main.set_yscale('log')
 
-	#	ax_comp.set_yscale('log')
 		hep.cms.label(data=True, ax = ax_main, text = "2018 Data Preliminary")	
-		ax_main.set_yscale('log')
+		#ax_main.set_yscale('log')
 		#ax_main.semilogy()
 		plt.savefig(plot_name)
 		plt.close()
@@ -105,7 +101,7 @@ if __name__ == "__main__":
 		#var_array = ["radion_pt","vis_mass","vis_mass2","radion_eta","higgs1_dr","higgs2_dr","dphi_H1","dphi_H2",
 		#		"dphi_H1_MET","dphi_H2_MET","dr_HH","dphi_HH","dr_H1_Rad","dr_H2_Rad","dphi_rad_MET","H1OS","H2OS","numBJet","predictions","ZMult","RecoRadion_Mass"] #,"weight","predictions"]
 
-		var_array = ["RecoRadion_Mass"]
+		var_array = ["RecoRadion_Mass","higgs1_dr","higgs2_dr",]
 		#var_array = ["RecoRadion_Mass","dphi_H1","dphi_H2"]
 		
 	#	var_array = ["radion_pt","vis_mass","vis_mass2","radion_eta","higgs1_dr","higgs2_dr","dphi_H1","dphi_H2",
@@ -210,6 +206,9 @@ if __name__ == "__main__":
 		#Binning based on region
 		if (region_name == "HighPurity"):
 			binning_4tau = [0,500,750,1000,1500,2000,3000]
+		elif (region_name == "LowPurity"):
+			#binning_4tau = np.flip(np.linspace(3000,0,30))
+			binning_4tau = [0,400,3000]
 		else:
 			binning_4tau = [0,3000]
 
@@ -237,6 +236,7 @@ if __name__ == "__main__":
 				"ZMult": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(6,0,6, label = r"Z Boson Multiplicity").Weight(),
 				"predictions": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(N1,0,1.0, label = r"Neural Network Model Output").Weight(),
 				"RecoRadion_Mass": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Var(binning_4tau, label = r"Reconstructed Radion Mass (GeV)").Weight(),
+				#"RecoRadion_Mass": hist.Hist.new.StrCat([r"$t\bar{t}$", r"Drell-Yan+Jets", "Di-Bosons", "Single Top", "W+Jets", r"$ZZ \rightarrow 4l$", "QCD"],name="background").Reg(15,0,3000, label = r"Reconstructed Radion Mass (GeV)").Weight(),
 			}
 
 		hist_dict_signal = {
@@ -261,6 +261,7 @@ if __name__ == "__main__":
 				"ZMult": hist.Hist.new.StrCat(signal_list,name="signal").Reg(6,0,6, label = r"Z Boson Multiplicity").Weight(),
 				"predictions": hist.Hist.new.StrCat(signal_list,name="signal").Reg(N1,0,1.0, label = r"Neural Network Model Output").Weight(),
 				"RecoRadion_Mass": hist.Hist.new.StrCat(signal_list,name="signal").Var(binning_4tau, label = r"Reconstructed Radion Mass (GeV)").Weight(),
+				#"RecoRadion_Mass": hist.Hist.new.StrCat(signal_list,name="signal").Reg(15,0,3000, label = r"Reconstructed Radion Mass (GeV)").Weight(),
 			}
 
 		hist_dict_data = {
@@ -285,6 +286,7 @@ if __name__ == "__main__":
 				"ZMult": hist.Hist.new.StrCat(["Data"],name="data").Reg(6,0,6, label = r"Z Boson Multiplicity").Weight(),
 				"predictions": hist.Hist.new.StrCat(["Data"],name="data").Reg(N1,0,1.0, label = r"Neural Network Model Output").Weight(), 
 				"RecoRadion_Mass": hist.Hist.new.StrCat(["Data"],name="data").Var(binning_4tau, label = r"Reconstructed Radion Mass (GeV)").Weight(),
+				#"RecoRadion_Mass": hist.Hist.new.StrCat(["Data"],name="data").Reg(15,0,3000, label = r"Reconstructed Radion Mass (GeV)").Weight(),
 			}
 		
 		if (region_name == "ZCR"):
@@ -357,6 +359,7 @@ if __name__ == "__main__":
 					hist_dict_background[hist_name].fill(background_type,background_input_dict[background][hist_name].to_numpy(),weight=non_neg_weights.to_numpy())
 			
 			for signal in signal_list:
+				#non_neg_weights = ak.where(signal_input_dict[signal]["weight"] < 0, 1e-3, signal_input_dict[signal]["weight"])*2*(0.06)*(0.06)*1000
 				non_neg_weights = ak.where(signal_input_dict[signal]["weight"] < 0, 1e-3, signal_input_dict[signal]["weight"])*2*(0.06)*(0.06)
 				hist_dict_signal[hist_name].fill(signal, signal_input_dict[signal][hist_name].to_numpy(),weight=non_neg_weights.to_numpy())
 
@@ -382,6 +385,7 @@ if __name__ == "__main__":
 			#Generate plots
 			print(hist_name)
 			if (region_name == "HighPurity" and hist_name == "RecoRadion_Mass"):
+			#if ((region_name == "HighPurity" or region_name == "LowPurity") and hist_name == "RecoRadion_Mass"):
 				StackPlot(signal_array,signal_list,background_array,background_list,data_hist,dict_plot_names[hist_name] + "_" + region_name, dict_axis_names[hist_name], data_blind = True) 
 			else:
 				StackPlot(signal_array,signal_list,background_array,background_list,data_hist,dict_plot_names[hist_name] + "_" + region_name, dict_axis_names[hist_name]) 

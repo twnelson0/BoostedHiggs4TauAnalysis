@@ -123,7 +123,12 @@ if __name__ == "__main__":
 					else:
 						weight_non_neg = ak.where(weight_input < 0, 1e-3, weight_input)
 						#RecoRadion_Hist.fill(reco_rad_mass,weight=weight_non_neg)
-						NN_Score_Hist.fill(NN_Score,weight=weight_non_neg)
+						if ("Radion" in file_type): #This is a temporary stop gap measure to handle the fact that this isn't applied in the processor
+							#RecoRadion_Hist.fill(reco_rad_mass,weight=weight_non_neg*2*(0.06)*(0.06)*1000)
+						    NN_Score_Hist.fill(NN_Score,weight=weight_non_neg*2*(0.06)*(0.06)*1000)
+						else:
+						    NN_Score_Hist.fill(NN_Score,weight=weight_non_neg)
+							#RecoRadion_Hist.fill(reco_rad_mass,weight=weight_non_neg)
 					#if (file_type == "Radion_4Tau_" + mass):
 					#num_signal_regions += ak.num(reco_rad_mass,axis=0)
 					num_signal_dict[file_type] += ak.num(NN_Score,axis=0)
