@@ -27,6 +27,7 @@ import Corrections
 import cowtools.jobqueue
 import cloudpickle
 import argparse
+import sys
 
 #import warnings
 #warnings.filterwarnings("error")
@@ -53,10 +54,28 @@ def move_X509():
 	return os.path.basename(_x509_localpath)
 
 #Command line arguements
-#parse = argparse.ArgumentParser()
-#parse.add_argument("-HTC","--RunOnHTC", nargs="?", const = 1, help = "Run on HTC")
+parse = argparse.ArgumentParser()
+parse.add_argument("--RunLocal", action="store_false", help = "Run Locally")
+parse.add_argument("-year", "--Year", help = "Input Year")
+args = parse.parse_args()
 
 if __name__ == "__main__":
+	#Handle Command line inputs
+	#run_on_condor = parse.RunOnHTC
+	if args.RunLocal:
+		run_on_condor = True
+	else:
+		run_on_condor = False
+
+	valid_years = ["2016", "2018"]
+	
+	if args.Year in valid_years:
+		in_year = args.Year
+	else:
+		print("Invalid year (" + args.Year + ") passed")
+		sys.exit()
+		#return None
+
 	#Condor related stuff
 	run_on_condor = True
 	os.environ["CONDOR_CONFIG"] = "/etc/condor/condor_config"
@@ -546,15 +565,22 @@ if __name__ == "__main__":
 			try:
 			    os.mkdir("/hdfs/store/user/twnelson/HH4Tau_EtAl/Parquet_Files/2018/" + dir_name)
 			except FileExistError:
-				print("Directory alread exists")
+				print("Directory already exists")
+
+			#Output directory for coffea file(s)
+			coffea_out_dir = "Output_" + in_year + "MCData"
+			try:
+				os.mkdir(coffea_out_dir)
+			except FileExistError:
+				print("Directory Already Exists")
 			
 			start_time = time.time()
 			if (run_on_condor):
 				print(f"https://{socket.gethostname()}:8009/user/{os.environ['USER']}/{cluster.dashboard_link}")
-			if (wp == 0.0):
-				fourtau_out = runner(file_dict_full_MVA, treename="Events", processor_instance=AnalysisProcessor.Analysis4TauProcessor(sumWEvents_Dict = sumWEvents_Dict, nBoostedTaus = n_taus, Trigger_Code = trigger_bit, Tau_WP = wp, use_DBT = False, parquet_loc = dir_name)) #Modified for NanoAOD (changd treename)
+		#	if (wp == 0.0):
+		#		fourtau_out = runner(file_dict_full_MVA, treename="Events", processor_instance=AnalysisProcessor.Analysis4TauProcessor(sumWEvents_Dict = sumWEvents_Dict, nBoostedTaus = n_taus, Trigger_Code = trigger_bit, Tau_WP = wp, use_DBT = False, parquet_loc = dir_name)) #Modified for NanoAOD (changd treename)
 			if (wp != 0.0):
-				fourtau_out = runner(file_dict_full_DBT, treename="Events", processor_instance=AnalysisProcessor.Analysis4TauProcessor(sumWEvents_Dict = sumWEvents_Dict, nBoostedTaus = n_taus, Trigger_Code = trigger_bit, Tau_WP = wp, use_DBT = True, parquet_loc = dir_name)) #Modified for NanoAOD (changd treename)
+				fourtau_out = runner(file_dict_full_DBT, treename="Events", processor_instance=AnalysisProcessor.Analysis4TauProcessor(sumWEvents_Dict = sumWEvents_Dict, nBoostedTaus = n_taus, Trigger_Code = trigger_bit, Tau_WP = wp, use_DBT = True, parquet_loc = dir_name, year = in_year)) #Modified for NanoAOD (changd treename)
 				#fourtau_out = runner(Oops_All_Signal, treename="Events", processor_instance=AnalysisProcessor.Analysis4TauProcessor(sumWEvents_Dict = sumWEvents_Dict, nBoostedTaus = n_taus, Trigger_Code = trigger_bit, Tau_WP = wp, use_DBT = True, parquet_loc = dir_name)) #Modified for NanoAOD (changd treename)
 				#fourtau_out = runner(ZZ_TTBar_Integer_Dict, treename="Events", processor_instance=AnalysisProcessor.Analysis4TauProcessor(sumWEvents_Dict = sumWEvents_Dict, nBoostedTaus = n_taus, Trigger_Code = trigger_bit, Tau_WP = wp, use_DBT = True, parquet_loc = dir_name)) #Modified for NanoAOD (changd treename)
 				#fourtau_out = runner(Oops_All_Signal, treename="Events", processor_instance=AnalysisProcessor.Analysis4TauProcessor(sumWEvents_Dict = sumWEvents_Dict, nBoostedTaus = n_taus, Trigger_Code = trigger_bit, Tau_WP = wp, use_DBT = True, parquet_loc = dir_name)) #Modified for NanoAOD (changd treename)

@@ -84,13 +84,15 @@ xSection_Dictionary = {"Signal": 1, #Force signal to be scaled to 1 pb
 						"QCD_HT50to100": 186100000.0, "QCD_HT100to200": 23630000.0, "QCD_HT200to300": 1554000.0, "QCD_HT300to500": 323800.0, "QCD_HT500to700": 30280.0, 
 						"QCD_HT700to1000": 6392.0, "QCD_HT1000to1500": 1118.0, "QCD_HT1500to2000": 108.9, "QCD_HT2000toInf": 21.93,   
 						}	
-Lumi_2018 = 59830
+#Lumi_2018 = 59830
 
-def weight_calc(sample,numEvents=1):
+Lumi_Year_Dict = {"2018": 59830, "2017": 41500, "2016": 36670}
+
+def weight_calc(sample,numEvents=1,lumi_val):
 	if ("Signal" in sample):
-		return Lumi_2018*xSection_Dictionary["Signal"]/numEvents
+		return lumi_val*xSection_Dictionary["Signal"]/numEvents
 	else:
-		return Lumi_2018*xSection_Dictionary[sample]/numEvents
+		return lumi_val*xSection_Dictionary[sample]/numEvents
 
 #Era Enumeration
 class RunEra_Enum(Enum):
@@ -121,7 +123,7 @@ def PhiCorrections(x,y):
 vec_PhiCorrections = np.vectorize(PhiCorrections)
 
 #MET phi crrections
-def METPhi_Corrections(uncorrMET_pt, uncorrMET_phi, run_num, isData, nPV, year=2018):
+def METPhi_Corrections(uncorrMET_pt, uncorrMET_phi, run_num, isData, nPV, year="2018"):
 	MET_Phi_Corr = {"MET_pt_corr": uncorrMET_pt, "MET_phi_corr": uncorrMET_phi}
 	runera = -1
 
@@ -130,7 +132,7 @@ def METPhi_Corrections(uncorrMET_pt, uncorrMET_phi, run_num, isData, nPV, year=2
 	nPV = ak.where(nPV > 100, ak.ones_like(nPV)*100, nPV)
 
 	#Set run era
-	if (year == 2018):
+	if (year == "2018"):
 		if (not(isData)):
 			runera = RunEra_Enum["MC_2018"]
 		else:
@@ -227,7 +229,7 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 		self.isData = False #Default assumption is MC
 		self.nBoostedTau_Selec = nBoostedTaus #Number of tau selections
 		self.sumWEvents_Dict = sumWEvents_Dict
-		self.year = int(year)
+		self.year = year
 		self.tauWP = Tau_WP
 		self.useDBT = use_DBT
 		self.parquet_loc = parquet_loc
@@ -245,15 +247,17 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 
 		#Corrections
 		self.lumi_mask = {
-			"2018": LumiMask(jsonfile=GOLDEN_JSON[str(self.year)].expanduser())
+			"2018": LumiMask(jsonfile=GOLDEN_JSON[year].expanduser())
+			"2016APV": LumiMask(jsonfile=GOLDEN_JSON[year].expanduser())
+			"2016NonAPV": LumiMask(jsonfile=GOLDEN_JSON[year].expanduser())
 		}
 
 		self.MuonID = {
-			"2018": Muon_ID(str(self.year)),
+			"2018": Muon_ID(year),
 		}
 		
 		self.MuonTrigger = {
-			"2018": Muon_Trigger(str(self.year)),
+			"2018": Muon_Trigger(year),
 		}
 
 	def process(self, events):
@@ -556,7 +560,7 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 				print("==============================CrossSecStuff=================================")
 				print("Current Data set: %s"%dataset)
 				print(self.sumWEvents_Dict[dataset])
-				CrossSec_Weight = weight_calc(dataset,self.sumWEvents_Dict[dataset])
+				CrossSec_Weight = weight_calc(dataset,self.sumWEvents_Dict[dataset],Lumi_Year_Dict[year])
 				print("==============================EndCrossSecStuff=================================")
 
 			#Obtain MHT
@@ -579,7 +583,7 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 			#Corrections
 			#############
 			if (ak.num(event_level.run,axis=0) > 0):
-				METPhiCorrections = METPhi_Corrections(uncorrMET_pt = event_level.MET_pt,uncorrMET_phi = event_level.MET_Phi, run_num = event_level.run, isData = self.isData, nPV = event_level.Num_PV, year=2018)
+				METPhiCorrections = METPhi_Corrections(uncorrMET_pt = event_level.MET_pt,uncorrMET_phi = event_level.MET_Phi, run_num = event_level.run, isData = self.isData, nPV = event_level.Num_PV, year=year)
 				event_level["MET_pt"]= METPhiCorrections["MET_pt_corr"]
 				event_level["MET_Phi"]= METPhiCorrections["MET_phi_corr"]
 
@@ -645,7 +649,7 @@ class Analysis4TauProcessor(processor.ProcessorABC):
 			#Data Corrections (may need to move around and futz with where this is)
 			if (self.isData):
 				#GOLDENJSON selection
-				lumi_mask_arr = self.lumi_mask[str(self.year)](events.run, events.luminosityBlock)
+				lumi_mask_arr = self.lumi_mask[year](events.run, events.luminosityBlock)
 				
 				#Apply lumi mask selection to objects
 				boostedtau = boostedtau[lumi_mask_arr]

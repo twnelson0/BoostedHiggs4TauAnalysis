@@ -38,7 +38,10 @@ The processor also produces the `.parquet` files needed for training the neural 
 The first step to producing the control plots is to generate the  output `.coffea` files from the analysis processor. 
 To do this navigate to the `ControlPlots` directory and run the runner script associated with the analysis processor: `python3 Run_AnalysisScript_4tau.py`.
 Once run a Coffea output file will be produced in the `Output_2018MCData` directory.
-Currently the runner script takes on no command line arguments and is hard coded to run on 2018 MC + data.
+~~Currently the runner script takes on no command line arguments and is hard coded to run on 2018 MC + data.~~
+The runner script currently takes two arguments `-year` and `--RunLocal`. 
+The argument `-year` must be 2016, 2017 or 2018, it controls the year being run on.
+The argument `--RunLocal` should only be passed if you wish to run the code locally, if not included the code will run on HTC.
 To change the files being run on the `file_dict` object within the runner script must be changed by the user prior to running.
 The runner calls the analysis processor (`ControlPlots/Processors/FourTauAnalysisProcessor.py`) and passes several arguments to the processor. 
 Those arguments are `sumWEvents_Dict`, `year`,`nBoostedTaus`, `Trigger_Code`,`Tau_WP`, and `use_DBT`, `parquet_loc`. 
